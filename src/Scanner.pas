@@ -1974,6 +1974,8 @@ begin
 
   TextBuffer := TTextBuffer.Create(Target.ID);
 
+  a := a + ' ';
+
   TextPos := 0;
   i := 1;
 
