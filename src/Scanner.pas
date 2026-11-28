@@ -431,7 +431,7 @@ var
 
     procedure ReadDirective(const d: String; DefineLine: Integer);
     var
-      i, v, x: Integer;
+      Err2, i, v, x: Integer;
       cmd, s: String;
       defineName: TDefineName;
       filePath: TFilePath;
@@ -599,9 +599,7 @@ var
                               Line := 1;
 
                               // TODO Error handling with exception
-                              ActiveSourceFile :=
-                                SourceFileList.AddUnit(TSourceFileType.INCLUDE_FILE,
-                                ExtractFileName(filePath), filePath);
+                              ActiveSourceFile := SourceFileList.AddUnit(TSourceFileType.INCLUDE_FILE, ExtractFileName(filePath), filePath);
                               (* if IncludeIndex > High(SourceFileList.UnitArray) then
                                 Error(NumTok, TMessage.Create(TErrorCode.OutOfResources,
                                   'Out of resources, IncludeIndex: ' + IntToStr(IncludeIndex)));
@@ -930,12 +928,19 @@ var
 
                                                   s := copy(d, i, length(d));
                                                   SetLength(s, length(s) - 1);
-
+{
                                                   Defines[NumDefines].Macro := s;
                                                   Defines[NumDefines].Line := DefineLine;
 
                                                   if Err > 0 then Defines[NumDefines].Param := Param;
+}
 
+                                                   Err2 := SearchDefine(defineName);
+
+                                                   Defines[Err2].Macro := s;
+                                                   Defines[Err2].Line := DefineLine;
+
+                                                   if Err > 0 then Defines[Err2].Param := Param;
                                                 end
                                                 else
                                                   AddDefine(defineName);
@@ -1974,7 +1979,7 @@ begin
 
   TextBuffer := TTextBuffer.Create(Target.ID);
 
-  a := a + ' ';
+  a := a + ' ';		// issue #312
 
   TextPos := 0;
   i := 1;
