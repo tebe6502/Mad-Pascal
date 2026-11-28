@@ -318,7 +318,7 @@ begin
 	 listing[i+4] := listing[i+3];
 	 listing[i+5] := #9'and #$80';
 	 listing[i+6] := #9'ora ' + GetARG(i);
-         listing[i+7] := #9'bmi @+';
+         listing[i+7] := #9'bne @+';
 
          listing[i] := '';
          listing[i+1] := '';

@@ -123,7 +123,7 @@ begin
       begin
 	listing[i+4] := #9'and #$80';
 	listing[i+5] := #9'ora ' + GetARG(i);
-        listing[i+6] := #9'bpl @+';
+        listing[i+6] := #9'beq @+';
 
         listing[i] := '';
         listing[i+1] := '';
