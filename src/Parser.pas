@@ -1055,7 +1055,6 @@ begin
       IdentIndex := GetIdentIndex(TokenAt(i).Name);
 
       if IdentIndex > 0 then
-
         if (IdentifierAt(IdentIndex).Kind = TTokenKind.TYPETOK) and (TokenAt(i + 1).Kind = TTokenKind.OPARTOK) then
         begin
 

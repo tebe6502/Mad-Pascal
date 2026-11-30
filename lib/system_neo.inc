@@ -57,8 +57,8 @@ asm
     @ShuffleLFSR
     lda randv0
     eor randv1 
-    sta RndSeed
-    mva #$00 RndSeed+1
+    sta RandSeed
+    mva #$00 RandSeed+1
 end;
 
 
@@ -178,8 +178,8 @@ begin
   Result := 0
  else begin
 
-  RndSeed := $4595 * RndSeed;
-  Result := RndSeed mod range;
+  RandSeed := $4595 * RandSeed;
+  Result := RandSeed mod range;
 
 asm
 	lda range+1

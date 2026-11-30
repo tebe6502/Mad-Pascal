@@ -45,8 +45,8 @@ Initialize random number generator
 *)
 asm
 
-  mva $d20a RndSeed
-  mva #$00  RndSeed+1
+  mva $d20a RandSeed
+  mva #$00  RandSeed+1
 
 end;
 
@@ -180,8 +180,8 @@ begin
   Result := 0
  else begin
 
-  RndSeed := $4595 * RndSeed;
-  Result := RndSeed mod range;
+  RandSeed := $4595 * RandSeed;
+  Result := RandSeed mod range;
 
 asm
 	lda range+1

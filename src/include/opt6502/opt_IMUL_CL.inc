@@ -552,7 +552,7 @@ function imulCL_opt: Boolean;
 	else
 	 listing[m+3] := #9'sub ' + GetARG(0, x-1);
 
-	listing[m+4] := #9'sta ' + GetARG(0, x-1);
+	listing[m+4] := #9'sta ' + GetARG(1, x-1);
 
 	if lda_val(m) then
 	 listing[m+5] := #9'lda ' + GetARG(m)
@@ -560,11 +560,11 @@ function imulCL_opt: Boolean;
 	 listing[m+5] := #9'lda ' + GetARG(0, x-1);
 
 	listing[m+6] := #9'sbc #$00';
-	listing[m+7] := #9'sta ' + GetARG(1, x-1);
+	listing[m+7] := #9'sta ' + GetARG(2, x-1);
 
-	listing[m+8] := #9'lda ' + GetARG(0, x-1);
+	listing[m+8] := #9'lda ' + GetARG(1, x-1);
 	listing[m+9] := #9'sta :eax';
-	listing[m+10]:= #9'lda ' + GetARG(1, x-1);
+	listing[m+10]:= #9'lda ' + GetARG(2, x-1);
 	listing[m+11]:= #9'sta :eax+1';
 
 	l := m + 12;

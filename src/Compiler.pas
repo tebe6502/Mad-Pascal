@@ -5285,19 +5285,40 @@ begin
           case GetDataSize(ValType) of
             1: begin //asm65(#9'jsr negBYTE');
 
-              asm65(#9'lda #$00');
-              asm65(#9'sub' + StackVariable0);
-              asm65(#9'sta' + StackVariable0);
+{
+              if ValType = TDataType.SHORTINTTOK then begin
 
-              asm65(#9'lda #$00');
-              asm65(#9'sbc #$00');
-              asm65(#9'sta' + StackVariable1);
-              asm65(#9'lda #$00');
-              asm65(#9'sbc #$00');
-              asm65(#9'sta' + StackVariable2);
-              asm65(#9'lda #$00');
-              asm65(#9'sbc #$00');
-              asm65(#9'sta' + StackVariable3);
+               asm65(#9'ldy #$00');
+               asm65(#9'lda' + StackVariable0);
+               asm65(#9'beq @+');
+               asm65(#9'smi');
+               asm65(#9'dey');
+               asm65(#9'eor #$FF');
+               asm65(#9'add #$01');
+               asm65('@');
+
+               asm65(#9'sta' + StackVariable0);
+               asm65(#9'sty' + StackVariable1);
+               asm65(#9'sty' + StackVariable2);
+               asm65(#9'sty' + StackVariable3);
+
+	      end else begin
+}
+               asm65(#9'lda #$00');
+               asm65(#9'sub' + StackVariable0);
+               asm65(#9'sta' + StackVariable0);
+
+               asm65(#9'lda #$00');
+               asm65(#9'sbc #$00');
+               asm65(#9'sta' + StackVariable1);
+               asm65(#9'lda #$00');
+               asm65(#9'sbc #$00');
+               asm65(#9'sta' + StackVariable2);
+               asm65(#9'lda #$00');
+               asm65(#9'sbc #$00');
+               asm65(#9'sta' + StackVariable3);
+
+	      //end;
 
             end;
 
@@ -10084,6 +10105,7 @@ begin
         if (IdentifierAt(IdentIndex).Kind = TTokenKind.TYPETOK) and (TokenAt(i + 1).Kind = TTokenKind.OPARTOK) then
         begin
 
+
           if (IdentifierAt(IdentIndex).DataType = TDataType.POINTERTOK) and (Elements(IdentIndex) > 0) then
           begin
 
@@ -10145,6 +10167,8 @@ begin
             exit(i + 1);
           end;
 
+
+//          j := CompileExpression(i + 2, ValType, IdentifierAt(IdentIndex).DataType);
           j := CompileExpression(i + 2, ValType);
 
 
@@ -11585,28 +11609,36 @@ begin
       // dla SHR, SHL nie wyrownuj typow parametrow
       ExpandExpression(ValType, RightValType, TDataType.UNTYPETOK);
 
+
     if TokenAt(j + 1).Kind = TTokenKind.MULTOK then
       if (ValType in IntegerTypes) and (VarType in IntegerTypes) then
         if GetDataSize(ValType) > GetDataSize(VarType) then ValType := VarType;
 
+
     GenerateBinaryOperation(TokenAt(j + 1).Kind, ValType);
 
+
     case TokenAt(j + 1).Kind of              // !!! tutaj a nie przed ExpandExpression
-      TTokenKind.MULTOK: begin
+
+      TTokenKind.MULTOK:
+      begin
         ResizeType(ValType);
         ExpandExpression(VarType, TDataType.UNTYPETOK, TDataType.UNTYPETOK);
       end;
 
-      TTokenKind.SHRTOK: if (ValType in SignedOrdinalTypes) and (GetDataSize(ValType) > 1) then
+      TTokenKind.SHRTOK:
+      if (ValType in SignedOrdinalTypes) and (GetDataSize(ValType) > 1) then
         begin
           ResizeType(ValType);
           ResizeType(ValType);
         end;  // int:=smallint(-90100) shr 4;
 
-      TTokenKind.SHLTOK: begin
+      TTokenKind.SHLTOK:
+      begin
         ResizeType(ValType);
         ResizeType(ValType);
       end;             // !!! Silly Intro lub "x(byte) shl 14" tego wymaga
+
     end;
 
     j := k;
@@ -11681,6 +11713,12 @@ begin
 
       GenerateUnaryOperation(TTokenKind.MINUSTOK, ValType);  // Unary minus
 
+      if ValType in SignedOrdinalTypes then
+        if ValType = TDataType.SHORTINTTOK then
+          ValType := TDataType.SMALLINTTOK
+        else
+          ValType := TDataType.INTEGERTOK;
+
       if ValType in UnsignedOrdinalTypes then  // jesli odczytalismy typ bez znaku zamieniamy na 'ze znakiem'
         if ValType = TDataType.BYTETOK then
           ValType := TDataType.SMALLINTTOK
@@ -11694,6 +11732,7 @@ begin
 
   while TokenAt(j + 1).Kind in [TTokenKind.PLUSTOK, TTokenKind.MINUSTOK, TTokenKind.ORTOK, TTokenKind.XORTOK] do
   begin
+
 
     if ValType in RealTypes then VarType := ValType;
 
@@ -13142,9 +13181,9 @@ begin
                 IdentifierAt(IdentIndex).isInit := True;
 
 
-                //    writeln(vartype,',',ExpressionType,',',IdentifierAt(IdentIndex).Name);
+                //  writeln(vartype,',',ExpressionType,',',IdentifierAt(IdentIndex).Name);
 
-                //    writeln('0> ',IdentifierAt(IdentIndex).Name,',',VarType,',',IdentifierAt(IdentIndex).DataType,',',IdentifierAt(IdentIndex).AllocElementType,',',IdentifierAt(IdentIndex).NumAllocElements,' | ', ExpressionType,',',IndirectionLevel);
+                //  writeln('0> ',IdentifierAt(IdentIndex).Name,',',VarType,',',IdentifierAt(IdentIndex).DataType,',',IdentifierAt(IdentIndex).AllocElementType,',',IdentifierAt(IdentIndex).NumAllocElements,' | ', ExpressionType,',',IndirectionLevel);
 
 
                 if (IdentifierAt(IdentIndex).PassMethod <> TParameterPassingMethod.VARPASSING) and
@@ -13222,6 +13261,14 @@ begin
                               '" expected "' +
                               GetTypeAtIndex(IdentifierAt(IdentIndex).NumAllocElements).Field[0].Name +
                               '"');
+
+		      ASPOINTERTOARRAYORIGIN2:
+		      	begin
+                    writeln(IdentifierAt(IdentIndex).Name,',',VarType,',',IdentifierAt(IdentIndex).DataType,',',IdentifierAt(IdentIndex).AllocElementType,',',IdentifierAt(IdentIndex).NumAllocElements,' | ', ExpressionType);
+
+			IndirectionLevel := ASPOINTERTOARRAYRECORD;
+
+			end;
 
                       ASPOINTERTOPOINTER:
                         //         if {(TokenAt(i + 1).Kind <> TTokenKind.DEREFERENCETOK) and }(IdentifierAt(IdentIndex).AllocElementType <> IdentifierAt(IdentTemp).AllocElementType) and not ( IdentifierAt(IdentIndex).DataType in StructuredTypes ) then
@@ -19063,6 +19110,7 @@ begin
 
     if TokenAt(i).Kind = TTokenKind.TYPETOK then
     begin
+
       repeat
         if TokenAt(i + 1).Kind <> TTokenKind.IDENTTOK then
           Error(i + 1, 'Type name expected but ' + TokenList.GetTokenSpellingAtIndex(i + 1) + ' found')

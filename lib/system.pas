@@ -217,6 +217,8 @@ const
 {$i './targets/systemh.inc'}
 
 var
+	RandSeed: smallint;
+
 	mem: array [0..0] of byte absolute $0000;
 
 	function Abs(x: Real): Real; register; assembler; overload;
@@ -333,9 +335,6 @@ var
 
 
 implementation
-
-var
-	RndSeed: smallint;
 
 
 {$IFDEF SINGLE_FASTSIN}

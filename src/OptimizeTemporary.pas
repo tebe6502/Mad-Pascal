@@ -237,7 +237,6 @@ end;
   opt_TEMP_X;
   opt_TEMP_EAX;
   opt_TEMP_JMP;
-  opt_TEMP_ZTMP;
   opt_TEMP_UNROLL;
 
 

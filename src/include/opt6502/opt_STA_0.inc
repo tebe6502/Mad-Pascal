@@ -260,6 +260,14 @@ begin
      end;
 
 
+    if ldy(i+1) and										// ldy				; 1
+       sty_im_0(i) then										// sty #$00			; 0
+     begin
+       listing[i] := '';
+       exit(false);
+     end;
+
+
     if sty_im_0(i+1) and									// sty #$00			; 1
        tay(i) and										// tay				; 0
 
