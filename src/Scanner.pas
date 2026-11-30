@@ -929,7 +929,7 @@ var
                                                   s := copy(d, i, length(d));
                                                   SetLength(s, length(s) - 1);
 {
-                                                  Defines[NumDefines].Macro := s;
+                                                  Defines[NumDefines].Macro := s;			// issue #311
                                                   Defines[NumDefines].Line := DefineLine;
 
                                                   if Err > 0 then Defines[NumDefines].Param := Param;

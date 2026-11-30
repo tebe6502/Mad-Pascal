@@ -10168,8 +10168,8 @@ begin
           end;
 
 
-//          j := CompileExpression(i + 2, ValType, IdentifierAt(IdentIndex).DataType);
-          j := CompileExpression(i + 2, ValType);
+          j := CompileExpression(i + 2, ValType, IdentifierAt(IdentIndex).DataType);
+//          j := CompileExpression(i + 2, ValType);
 
 
           if not (ValType in AllTypes) then
@@ -11614,14 +11614,13 @@ begin
       if (ValType in IntegerTypes) and (VarType in IntegerTypes) then
         if GetDataSize(ValType) > GetDataSize(VarType) then ValType := VarType;
 
-
     GenerateBinaryOperation(TokenAt(j + 1).Kind, ValType);
 
 
     case TokenAt(j + 1).Kind of              // !!! tutaj a nie przed ExpandExpression
 
       TTokenKind.MULTOK:
-      begin
+      if ValType <> VarType then begin
         ResizeType(ValType);
         ExpandExpression(VarType, TDataType.UNTYPETOK, TDataType.UNTYPETOK);
       end;
@@ -11634,7 +11633,7 @@ begin
         end;  // int:=smallint(-90100) shr 4;
 
       TTokenKind.SHLTOK:
-      begin
+      if ValType <> VarType then begin
         ResizeType(ValType);
         ResizeType(ValType);
       end;             // !!! Silly Intro lub "x(byte) shl 14" tego wymaga
@@ -11712,13 +11711,13 @@ begin
     begin
 
       GenerateUnaryOperation(TTokenKind.MINUSTOK, ValType);  // Unary minus
-
+{
       if ValType in SignedOrdinalTypes then
         if ValType = TDataType.SHORTINTTOK then
           ValType := TDataType.SMALLINTTOK
         else
           ValType := TDataType.INTEGERTOK;
-
+}
       if ValType in UnsignedOrdinalTypes then  // jesli odczytalismy typ bez znaku zamieniamy na 'ze znakiem'
         if ValType = TDataType.BYTETOK then
           ValType := TDataType.SMALLINTTOK
@@ -11849,6 +11848,7 @@ begin
 
   cRight := False;    // constantRight
 
+
   if SafeCompileConstExpression(i, ConstVal, ValType, VarType, False) then
   begin
 
@@ -11886,7 +11886,6 @@ begin
 
 
   i := CompileSimpleExpression(i, ValType, VarType);
-
 
   if (TokenAt(i).Kind = TTokenKind.STRINGLITERALTOK) or (ValType = TDataType.STRINGPOINTERTOK) then sLeft := True
   else
@@ -11941,7 +11940,6 @@ begin
       end;    // if ConstValType in IntegerTypes
 
 
-
     if (TokenAt(i + 2).Kind = TTokenKind.STRINGLITERALTOK) or (RightValType = TDataType.STRINGPOINTERTOK) then
       sRight := True
     else
@@ -11961,7 +11959,6 @@ begin
     RealTypeConversion(ValType, RightValType);//, VarType);
 
     //  writeln(VarType,  ' | ', ValType,'/',RightValType,',',isZero,',',TokenAt(i + 1).Kind ,' : ', ConstVal);
-
 
     if cRight and (TokenAt(i + 1).Kind in [TTokenKind.LTTOK, TTokenKind.GTTOK]) and (ValType in IntegerTypes) then
     begin
