@@ -424,6 +424,17 @@ begin
 
 	 listing[i+9] := '';
 	 listing[i+10] := '';
+	end else
+	if p = 127 then begin
+	 listing[i+4] := '';
+	 listing[i+5] := '';
+	 listing[i+6] := '';
+	 listing[i+7] := '';
+	 listing[i+8] := '';
+	 listing[i+9] := '';
+	 listing[i+10]:= '';
+	 listing[i+11]:= '';
+	 listing[i+12]:= '';
 	end else begin
 	 inc(p);
 
