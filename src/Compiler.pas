@@ -1794,8 +1794,6 @@ begin
 
       if IdentifierAt(IdentIndex).DataType = TDataType.ARRAYRECORD then begin
 
-// xxxxxxxxxxxxxxxxxxxxxxxxx
-
         asm65(#9'add #$00');
         asm65(#9'sta' + StackVariable0);
         asm65(#9'lda' + StackVariable1);
@@ -3002,7 +3000,7 @@ begin
         IdentTemp := GetIdentIndex(ExtractName(IdentIndex, svar));
 
         NumAllocElements := Elements(IdentTemp);
-// xxxxxxxxxxxxxxxxxxxxxxxxx
+
 //writeln(IdentifierAt(IdentTemp).name,',',IdentifierAt(IdentTemp).DataType,',',NumAllocElements);
 
 	if IdentifierAt(IdentTemp).DataType = TDataType.ARRAYRECORD then begin
@@ -12598,6 +12596,9 @@ begin
 
                   Dereference := True;
 
+                  //  writeln('= ',IdentifierAt(IdentIndex).name,',',VarTYpe,',',IdentifierAt(IdentIndex).DataType,',',IdentifierAt(IdentIndex).NumAllocElements,'/',IdentifierAt(IdentIndex).NumAllocElements_,',', IdentifierAt(IdentIndex).AllocElementType,',',IdentifierAt(IdentIndex).PassMethod,',',IndirectionLevel);
+
+
                   if not (IdentifierAt(IdentIndex).DataType in Pointers + [TDataType.DEREFERENCEARRAY]) then
                     ErrorForIdentifier(i + 1, TErrorCode.IncompatibleTypeOf, IdentIndex);
 
@@ -12613,8 +12614,18 @@ begin
                   else
                     VarType := IdentifierAt(IdentIndex).AllocElementType;
 
+//SWAG-
+{
+		  if (VarType = TDataType.RECORDTOK) and (IdentifierAt(IdentIndex).DataType = TDataType.POINTERTOK) then begin
 
-                  //  writeln('= ',IdentifierAt(IdentIndex).name,',',VarTYpe,',',IdentifierAt(IdentIndex).DataType,',',IdentifierAt(IdentIndex).NumAllocElements,'/',IdentifierAt(IdentIndex).NumAllocElements_,',',IdentifierAt(IdentIndex).PassMethod);
+                    Push(0, ASPOINTER, GetDataSize(VarType), IdentIndex, 0);
+
+		    IndirectionLevel := ASPOINTERTODEREFERENCE;
+
+		  end;
+}
+
+                  //  writeln('= ',IdentifierAt(IdentIndex).name,',',VarTYpe,',',IdentifierAt(IdentIndex).DataType,',',IdentifierAt(IdentIndex).NumAllocElements,'/',IdentifierAt(IdentIndex).NumAllocElements_,',',IdentifierAt(IdentIndex).PassMethod,',',IndirectionLevel);
 
 
                   if TokenAt(i + 2).Kind = TTokenKind.OBRACKETTOK then     // pp^[index] :=
@@ -12703,18 +12714,6 @@ begin
                         // writeln('> ',IdentifierAt(IdentIndex).Name,',',vartype,',',IdentifierAt(IdentIndex).DataType,',',IdentifierAt(IdentIndex).AllocElementType,',',IdentifierAt(IdentIndex).NumAllocElements,',',IdentifierAt(IdentIndex).idType,' | ', TokenAt(i + 2).Kind,',',TokenAt(i + 3).Kind);
 
                         Push(0, ASPOINTERTORECORDARRAYORIGIN, GetDataSize(VarType), IdentIndex, 0);
-
-
-{
-                        asm65(#9'lda :STACKORIGIN-1,x');
-                        asm65(#9'add' + StackVariable0);
-                        asm65(#9'sta :STACKORIGIN-1,x');
-                        asm65(#9'lda :STACKORIGIN-1+STACKWIDTH,x');
-                        asm65(#9'adc' + StackVariable1);
-                        asm65(#9'sta :STACKORIGIN-1+STACKWIDTH,x');
-
-                        a65(TCode65.subBX);
-}
 
                       end;
 
@@ -13258,15 +13257,17 @@ begin
                               '" expected "' +
                               GetTypeAtIndex(IdentifierAt(IdentIndex).NumAllocElements).Field[0].Name +
                               '"');
-
+//SWAG+
+{
 		      ASPOINTERTOARRAYORIGIN2:
 		      	begin
-                    writeln(IdentifierAt(IdentIndex).Name,',',VarType,',',IdentifierAt(IdentIndex).DataType,',',IdentifierAt(IdentIndex).AllocElementType,',',IdentifierAt(IdentIndex).NumAllocElements,' | ', ExpressionType);
+
+                        //  writeln(IdentifierAt(IdentIndex).Name,',',VarType,',',IdentifierAt(IdentIndex).DataType,',',IdentifierAt(IdentIndex).AllocElementType,',',IdentifierAt(IdentIndex).NumAllocElements,' | ', ExpressionType);
 
 			IndirectionLevel := ASPOINTERTOARRAYRECORD;
 
 			end;
-
+}
                       ASPOINTERTOPOINTER:
                         //         if {(TokenAt(i + 1).Kind <> TTokenKind.DEREFERENCETOK) and }(IdentifierAt(IdentIndex).AllocElementType <> IdentifierAt(IdentTemp).AllocElementType) and not ( IdentifierAt(IdentIndex).DataType in StructuredTypes ) then
                         //          Error(k, 'Incompatible types: got "^' + GetTypeAtIndex(IdentifierAt(IdentTemp).NumAllocElements).Field[0].Name +'" expected "' + GetTypeAtIndex(IdentifierAt(IdentIndex).NumAllocElements).Field[0].Name + '"');
