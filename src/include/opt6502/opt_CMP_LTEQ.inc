@@ -513,40 +513,50 @@ begin
        ora_im_1(i+13) and									// ora #$01		; 13
        (listing[i+14] = 'L5') then								//L5			; 14
       begin
-       p := GetWORD(i+5, i+2);
+        p := GetWORD(i+5, i+2);
 
-       if p = 0 then begin
-	listing[i+10] := '';
-	listing[i+11] := '';
-	listing[i+12] := '';
-	listing[i+13] := '';
-	listing[i+14] := listing[i+1];
-	listing[i+15] := #9'bmi @+';
-	listing[i+16] := #9'ora ' + GetARG(i+4);
-	listing[i+17] := #9'seq';
-       end else begin
-        inc(p);
+        if p = 0 then begin
+	  listing[i+10] := '';
+	  listing[i+11] := '';
+	  listing[i+12] := '';
+	  listing[i+13] := '';
+	  listing[i+14] := listing[i+1];
+	  listing[i+15] := #9'bmi @+';
+	  listing[i+16] := #9'ora ' + GetARG(i+4);
+	  listing[i+17] := #9'seq';
+        end else
+        if p = $8000 then begin
+	  listing[i+10] := '';
+	  listing[i+11] := '';
+	  listing[i+12] := '';
+	  listing[i+13] := listing[i+1];
+	  listing[i+14] := #9'cmp #$80';
+	  listing[i+15] := #9'bne @+';
+	  listing[i+16] := listing[i+4];
+        end else
+        if p = $7FFF then begin
+	  listing[i+10] := '';
+	  listing[i+11] := '';
+	  listing[i+12] := '';
+	  listing[i+13] := '';
+	  listing[i+14] := '';
+	  listing[i+15] := '';
+	  listing[i+16] := '';
+	  listing[i+17] := '';
+	  listing[i+18] := '';
+	  listing[i+19] := '';
+        end else begin
+          inc(p);
 
-	if p = $8000 then begin
-	 listing[i+10] := '';
-	 listing[i+11] := '';
-	 listing[i+12] := '';
-	 listing[i+13] := '';
-	 listing[i+14] := '';
-	 listing[i+15] := '';
-	 listing[i+16] := '';
-	end else begin
-	 listing[i+10] := listing[i+4];
-	 listing[i+11] := #9'cmp #' + HexByte(byte(p));
-	 listing[i+12] := listing[i+1];
-	 listing[i+13] := #9'sbc #' + HexByte(byte(p shr 8));
-	 listing[i+14] := #9'svc';
-	 listing[i+15] := #9'eor #$80';
-	 listing[i+16] := #9'bmi @+';
-	 listing[i+17] := '';
-	end;
-
-       end;
+	  listing[i+10] := listing[i+4];
+	  listing[i+11] := #9'cmp #' + HexByte(byte(p));
+	  listing[i+12] := listing[i+1];
+	  listing[i+13] := #9'sbc #' + HexByte(byte(p shr 8));
+	  listing[i+14] := #9'svc';
+	  listing[i+15] := #9'eor #$80';
+	  listing[i+16] := #9'bmi @+';
+	  listing[i+17] := '';
+        end;
 
 	listing[i] := '';
 	listing[i+1] := '';
