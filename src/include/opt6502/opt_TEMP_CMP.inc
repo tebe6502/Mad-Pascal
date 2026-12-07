@@ -269,7 +269,7 @@ begin
 
     if lab_a(7) and									//@			; 7
 
-       lda(0) and									// lda			; 0	BYTE > ?
+       lda(0) and									// lda			; 0	BYTE >= ?
        sta_stack(1) and									// sta :STACKORIGIN	; 1
        ldy_1(2) and 									// ldy #1		; 2
        lda(3) and									// lda			; 3
@@ -298,7 +298,7 @@ begin
 
     if tya(7) and									// tya			; 7
 
-       sta_stack(0) and									// sta :STACKORIGIN	; 0	BYTE > ?
+       sta_stack(0) and									// sta :STACKORIGIN	; 0	BYTE >= ?
        ldy_1(1) and 									// ldy #1		; 1
        lda_stack(2) and									// lda :STACKORIGIN	; 2
        cmp(3) and									// cmp			; 3
@@ -324,7 +324,7 @@ begin
 
     if lab_a(6) and									//@			; 6
 
-       sta_stack(0) and									// sta :STACKORIGIN	; 0	BYTE > ?
+       sta_stack(0) and									// sta :STACKORIGIN	; 0	BYTE >= ?
        ldy_1(1) and 									// ldy #1		; 1
        lda_stack(2) and									// lda :STACKORIGIN	; 2
        cmp(3) and									// cmp			; 3
@@ -350,7 +350,7 @@ begin
 
     if lab_a(5) and									//@			; 5
 
-       ldy_1(0) and 									// ldy #1		; 0	BYTE > ?
+       ldy_1(0) and 									// ldy #1		; 0	BYTE >= ?
        lda(1) and (lda_stack(1) = false) and						// lda			; 1
        cmp(2) and (cmp_stack(2) = false) and						// cmp			; 2
        bcs_a(3) and									// bcs @+		; 3
@@ -365,6 +365,26 @@ begin
 	TemporaryBuf[4] := #9'rol @';
 	TemporaryBuf[5] := '~';
 	TemporaryBuf[6] := '~';
+
+     end;
+
+
+    if lab_a(4) and									//@			; 4
+
+       ldy_1(0) and 									// ldy #1		; 0	BYTE >= ?
+       cmp(1) and (cmp_stack(1) = false) and						// cmp			; 1
+       bcs_a(2) and									// bcs @+		; 2
+       dey(3) and									// dey			; 3
+//       lab_a(4) and									//@			; 4
+       tya(5) then									// tya			; 5
+     begin
+
+	TemporaryBuf[0] := '~';
+
+	TemporaryBuf[2] := #9'lda #$00';
+	TemporaryBuf[3] := #9'rol @';
+	TemporaryBuf[4] := '~';
+	TemporaryBuf[5] := '~';
 
      end;
 

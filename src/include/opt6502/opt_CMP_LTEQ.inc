@@ -31,7 +31,7 @@ begin
        jne(i+13) and										// jne l_		; 13
        lab_a(i+14) then 									//@			; 14
      begin
-      c := GetWORD(i+10, i+7) + GetWORD(i+4, i+1) shl 16;
+      c := cardinal(GetDWORD(i+10, i+7, i+4, i+1));
 
       if c = 0 then begin
        listing[i+1] := '';
@@ -153,7 +153,6 @@ begin
        jne(i+7) and										// jne l_		; 7
        lab_a(i+8) then 										//@			; 8
      begin
-
       p := GetWORD(i+4, i+1);
 
       if p = 0 then begin
@@ -277,7 +276,6 @@ begin
 												//			; 12
        (dex(i+13) = false) then									//~dex			; 13
       begin
-
         c := GetWORD(i+4, i+1);
 
 	if c = 0 then begin
@@ -421,9 +419,8 @@ begin
 	 listing[i+6] := #9'beq @+';
 	 listing[i+7] := '';
 	 listing[i+8] := '';
-
 	 listing[i+9] := '';
-	 listing[i+10] := '';
+	 listing[i+10]:= '';
 	end else
 	if p = 127 then begin
 	 listing[i+4] := '';
@@ -443,9 +440,8 @@ begin
 	 listing[i+6] := #9'svc';
 	 listing[i+7] := #9'eor #$80';
 	 listing[i+8] := #9'bmi @+';
-
 	 listing[i+9] := '';
-	 listing[i+10] := '';
+	 listing[i+10]:= '';
 	end;
 
 	listing[i] := '';
@@ -533,6 +529,9 @@ begin
 	  listing[i+14] := #9'cmp #$80';
 	  listing[i+15] := #9'bne @+';
 	  listing[i+16] := listing[i+4];
+	  listing[i+17] := #9'seq';
+	  listing[i+18] := '@';
+	  listing[i+19] := #9'dey';
         end else
         if p = $7FFF then begin
 	  listing[i+10] := '';

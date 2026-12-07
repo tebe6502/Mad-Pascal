@@ -571,6 +571,16 @@ begin
      end;
 
 
+    if sta_im_0(i) and										// sta #$00			; 0
+       ldy(i+1) and										// ldy				; 1
+       and_ora_eor(i+2) then									// and|ora|eor			; 2
+     begin
+	listing[i] := '';
+
+	exit(false);
+     end;
+
+
     if (sta_im_0(i) or lda_a(i)) and								// sta #$00|lda			; 0
        ldy(i+1) and										// ldy 				; 1
        (lda_a(i+2) or mva(i+2) or mwa(i+2) or tya(i+2)) then					// lda|mva|mwa|tya		; 2
