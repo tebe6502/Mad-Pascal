@@ -25,7 +25,7 @@ end;
 
 
 begin
-{
+
  test_shortint_bool;
  test_shortint_if;
  test_shortint_bool_0;
@@ -39,11 +39,11 @@ begin
  test_smallint_if_0;
 
  writeln;
-}
+
  test_integer_bool;
-// test_integer_if;
-// test_integer_bool_0;
-// test_integer_if_0;
+ test_integer_if;
+ test_integer_bool_0;
+ test_integer_if_0;
 
  repeat until keypressed;
 

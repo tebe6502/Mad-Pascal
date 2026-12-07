@@ -607,6 +607,11 @@ end;
 
 // -----------------------------------------------------------------------------
 
+  function EQ_NE(const i: Integer): Boolean;
+  begin
+    Result := pos1(#9'jeq ', i) or pos1(#9'jne ', i) or pos1(#9'beq ', i) or pos1(#9'bne ', i)
+  end;
+
   function JEQ(const i: Integer): Boolean;
   begin
     Result := pos1(#9'jeq ', i)

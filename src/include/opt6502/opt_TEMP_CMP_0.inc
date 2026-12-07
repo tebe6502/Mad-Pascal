@@ -279,7 +279,7 @@ begin
       lda_bp2_y(10) and										// lda (:bp2),y		; 10
       cmp(11) and										// cmp			; 11
 //      lab_a(12) and										//@			; 12
-      (jeq(13) or jne(13)) and									// jeq|jne		; 13
+      eq_ne(13) and										// jeq|jne|beq|bne	; 13
       (SKIP(14) = false) then									//~SKIP			; 14
     begin
      TemporaryBuf[3] := '~';
@@ -297,7 +297,7 @@ begin
       lda_bp2_y(6) and										// lda (:bp2),y		; 6
       cmp(7) and										// cmp			; 7
 //      lab_a(8) and										//@			; 8
-      (jeq(9) or jne(9)) and									// jeq|jne		; 9
+      eq_ne(9) and										// jeq|jne|beq|bne	; 9
       (SKIP(10) = false) then									//~SKIP			; 10
     begin
      TemporaryBuf[3] := '~';
@@ -309,7 +309,7 @@ begin
       lda_bp2_y(2) and										// lda (:bp2),y		; 2
       cmp_im_0(3) and										// cmp #$00		; 3
 //      lab_a(4) and										//@			; 4
-      (jeq(5) or jne(5)) and									// jeq|jne		; 5
+      eq_ne(5) and										// jeq|jne|beq|bne	; 5
       (SKIP(6) = false) then									//~SKIP			; 6
     begin
      TemporaryBuf[3] := '~';
@@ -334,7 +334,7 @@ begin
       lda(10) and										// lda W		; 10
       cmp(11) and										// cmp 			; 11
 //      lab_a(12) and										//@			; 12
-      (jeq(13) or jne(13)) and									// jeq|jne		; 13
+      eq_ne(13) and										// jeq|jne|beq|bne	; 13
       (SKIP(14) = false) then									//~SKIP			; 14
     begin
      TemporaryBuf[4] := '~';
@@ -352,7 +352,7 @@ begin
       lda(6) and										// lda W		; 6
       cmp(7) and										// cmp 			; 7
 //      lab_a(8) and										//@			; 8
-      (jeq(9) or jne(9)) and									// jeq|jne		; 9
+      eq_ne(9) and										// jeq|jne|beq|bne	; 9
       (SKIP(10) = false) then									//~SKIP			; 10
     begin
      TemporaryBuf[4] := '~';
@@ -378,7 +378,7 @@ begin
       and_ora_eor(11) and									// and|ora|eor		; 11
       cmp(12) and										// cmp 			; 12
 //      lab_a(13) and										//@			; 13
-      (jeq(14) or jne(14)) and									// jeq|jne		; 14
+      eq_ne(14) and										// jeq|jne|beq|bne	; 14
       (SKIP(15) = false) then									//~SKIP			; 15
     begin
      TemporaryBuf[4] := '~';
@@ -397,12 +397,11 @@ begin
       and_ora_eor(7) and									// and|ora|eor		; 7
       cmp(8) and										// cmp 			; 8
 //      lab_a(9) and										//@			; 9
-      (jeq(10) or jne(10)) and									// jeq|jne		; 10
+      eq_ne(10) and										// jeq|jne|beq|bne	; 10
       (SKIP(11) = false) then									//~SKIP			; 11
     begin
      TemporaryBuf[4] := '~';
     end;
-
 
 
    if lab_a(5) and										//@			; 5
@@ -413,11 +412,12 @@ begin
       and_ora_eor(3) and									// and|ora|eor		; 3
 //      cmp_im_0(4) and										// cmp 			; 4
 //      lab_a(5) and										//@			; 5
-      (jeq(6) or jne(6)) and									// jeq|jne		; 6
+      eq_ne(6) and										// jeq|jne|beq|bne	; 6
       (SKIP(7) = false) then									//~SKIP			; 7
     begin
      TemporaryBuf[4] := '~';
     end;
+
 
 // -----------------------------------------------------------------------------
 
@@ -468,7 +468,7 @@ begin
       lda(8) and										// lda W		; 8
       cmp(9) and										// cmp 			; 9
 //      lab_a(10) and										//@			; 10
-      (jeq(11) or jne(11)) and									// jeq|jne		; 11
+      eq_ne(11) and										// jeq|jne|beq|bne	; 11
       (SKIP(12) = false) then									//~SKIP			; 12
     begin
      TemporaryBuf[3] := '~';
@@ -485,7 +485,7 @@ begin
       lda(5) and										// lda W		; 5
       cmp(6) and										// cmp 			; 6
 //      lab_a(7) and										//@			; 7
-      (jeq(8) or jne(8)) and									// jeq|jne		; 8
+      eq_ne(8) and										// jeq|jne|beq|bne	; 8
       (SKIP(9) = false) then									//~SKIP			; 9
     begin
      TemporaryBuf[3] := '~';
@@ -497,7 +497,7 @@ begin
       lda(2) and										// lda W		; 2
       cmp_im_0(3) and										// cmp #$00		; 3
 //      lab_a(4) and										//@			; 4
-      (jeq(5) or jne(5)) and									// jeq|jne		; 5
+      eq_ne(5) and										// jeq|jne|beq|bne	; 5
       (SKIP(6) = false) then									//~SKIP			; 6
     begin
      TemporaryBuf[3] := '~';
