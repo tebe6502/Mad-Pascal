@@ -128,27 +128,6 @@ begin
     end;
 
 
-    if lab_a(4) and									//@			; 4
-
-       ldy_1(0) and 									// ldy #1		; 0	SHORTINT < 0
-       lda(1) and									// lda			; 1
-       bmi_a(2) and									// bmi @+		; 2
-       dey(3) and									// dey			; 3
-//       lab_a(4) and									//@			; 4
-       tya(5) and									// tya			; 5
-       (sta(6) or and_ora_eor(6)) then							// sta|and|ora|eor	; 6
-     begin
-
-	TemporaryBuf[0] := '~';
-
-	TemporaryBuf[2] := #9'asl @';
-	TemporaryBuf[3] := #9'lda #$00';
-	TemporaryBuf[4] := #9'rol @';
-	TemporaryBuf[5] := '~';
-
-     end;
-
-
     if lab_a(5) and									//@			; 5
 
        sta_stack(0) and									// sta :STACKORIGIN	; 0	SHORTINT < 0
@@ -175,6 +154,54 @@ begin
 
     if lab_a(4) and									//@			; 4
 
+       ldy_1(0) and 									// ldy #1		; 0	SHORTINT < 0
+       lda(1) and									// lda			; 1
+       bmi_a(2) and									// bmi @+		; 2
+       dey(3) and									// dey			; 3
+//       lab_a(4) and									//@			; 4
+       tya(5) and									// tya			; 5
+       (sta(6) or and_ora_eor(6)) then							// sta|and|ora|eor	; 6
+     begin
+
+	TemporaryBuf[0] := TemporaryBuf[1];
+	TemporaryBuf[1] := #9'asl @';
+	TemporaryBuf[2] := #9'lda #$00';
+	TemporaryBuf[3] := #9'rol @';
+	TemporaryBuf[4] := '~';
+	TemporaryBuf[5] := '~';
+
+     end;
+
+
+    if lab_a(6) and									//@			; 6
+
+       lda(0) and (lda_stack(0) = false) and						// lda			; 0	SHORTINT > 0
+       sta_stack(1) and									// sta :STACKORIGIN	; 1
+       ldy_1(2) and 									// ldy #1		; 2
+       lda_stack(3) and									// lda :STACKORIGIN	; 3
+       bpl_a(4) and									// bpl @+		; 4
+       dey(5) and									// dey			; 5
+//       lab_a(6) and									//@			; 6
+       tya(7) and									// tya			; 7
+       (sta(8) or and_ora_eor(8)) then							// sta|and|ora|eor	; 8
+     if argMatch(1, 3) then
+     begin
+
+	TemporaryBuf[2] := #9'lda #$7F';
+	TemporaryBuf[3] := #9'cmp ' + GetARG(0);
+	TemporaryBuf[4] := #9'lda #$00';
+	TemporaryBuf[5] := #9'rol @';
+	TemporaryBuf[6] := '~';
+	TemporaryBuf[7] := '~';
+
+	TemporaryBuf[0] := '~';
+	TemporaryBuf[1] := '~';
+
+     end;
+
+
+    if lab_a(4) and									//@			; 4
+
        ldy_1(0) and 									// ldy #1		; 0	SHORTINT > 0
        lda(1) and									// lda			; 1
        bpl_a(2) and									// bpl @+		; 2
@@ -193,32 +220,6 @@ begin
 	TemporaryBuf[1] := '~';
 
      end;
-
-
-{
-    if lab_a(5) and									//@			; 5
-
-       sta_stack(0) and									// sta :STACKORIGIN	; 0	SHORTINT > 0
-       ldy_1(1) and 									// ldy #1		; 1
-       lda_stack(2) and									// lda :STACKORIGIN	; 2
-       bpl_a(3) and									// bpl @+		; 3
-       dey(4) and									// dey			; 4
-//       lab_a(5) and									//@			; 5
-       tya(6) and									// tya			; 6
-       (sta(7) or and_ora_eor(7)) then							// sta|and|ora|eor	; 7
-     if argMatch(0, 2) then
-     begin
-
-	TemporaryBuf[3] := #9'lda #$7F';
-	TemporaryBuf[4] := #9'cmp ' + GetARG(2);
-	TemporaryBuf[5] := #9'lda #$00';
-	TemporaryBuf[6] := #9'rol @';
-
-	TemporaryBuf[1] := '~';
-	TemporaryBuf[2] := '~';
-
-     end;
-}
 
 
     if lab_a(5) and									//@			; 5
@@ -310,12 +311,12 @@ begin
      if argMatch(0, 2) then
      begin
 
-	TemporaryBuf[0] := '~';
-	TemporaryBuf[1] := '~';
-	TemporaryBuf[2] := '~';
-
-	TemporaryBuf[4] := #9'lda #$00';
-	TemporaryBuf[5] := #9'rol @';
+	TemporaryBuf[0] := TemporaryBuf[3];
+	TemporaryBuf[1] := #9'lda #$00';
+	TemporaryBuf[2] := #9'rol @';
+	TemporaryBuf[3] := '~';
+	TemporaryBuf[4] := '~';
+	TemporaryBuf[5] := '~';
 	TemporaryBuf[6] := '~';
 	TemporaryBuf[7] := '~';
 
@@ -609,14 +610,13 @@ begin
        (sty(9) = false) and (tya(9) = false) then					//~sty|~tya		; 9
      begin
 
-	TemporaryBuf[5] := #9'lda #$00';
-	TemporaryBuf[6] := #9'cmp ' + GetARG(3);
-	TemporaryBuf[7] := #9'rol @';
-	TemporaryBuf[8] := #9'sta ' + GetARG(8);
-
-	TemporaryBuf[2] := '~';
-	TemporaryBuf[3] := '~';
-	TemporaryBuf[4] := '~';
+	TemporaryBuf[2] := #9'lda #$00';
+	TemporaryBuf[3] := #9'cmp ' + GetARG(3);
+	TemporaryBuf[4] := #9'rol @';
+	TemporaryBuf[5] := #9'sta ' + GetARG(8);
+	TemporaryBuf[6] := '~';
+	TemporaryBuf[7] := '~';
+	TemporaryBuf[8] := '~';
 
      end;
 
@@ -633,14 +633,13 @@ begin
        (sta(9) or and_ora_eor(9)) then							// sta|and|ora|eor	; 9
      begin
 
-	TemporaryBuf[6] := #9'lda #$00';
-	TemporaryBuf[7] := #9'cmp ' + GetARG(3);
-	TemporaryBuf[8] := #9'rol @';
-
-	TemporaryBuf[2] := '~';
-	TemporaryBuf[3] := '~';
-	TemporaryBuf[4] := '~';
+	TemporaryBuf[2] := #9'lda #$00';
+	TemporaryBuf[3] := #9'cmp ' + GetARG(3);
+	TemporaryBuf[4] := #9'rol @';
 	TemporaryBuf[5] := '~';
+	TemporaryBuf[6] := '~';
+	TemporaryBuf[7] := '~';
+	TemporaryBuf[8] := '~';
 
      end;
 
@@ -655,6 +654,21 @@ begin
       TemporaryBuf[0] := '~';
 
       TemporaryBuf[2] := '~';
+
+    end;
+
+
+   if lda(0) and (lda_stack(0) = false) and						// lda			; 0
+      sta_stack(1) and									// sta :STACKORIGIN	; 1
+      lda(2) and (lda_stack(2) = false) and						// lda			; 2
+      cmp_stack(3) then									// cmp :STACKORIGIN	; 3
+    if argMatch(1, 3) then
+    begin
+
+      TemporaryBuf[3] := #9'cmp ' + GetARG(0);
+
+      TemporaryBuf[0] := '~';
+      TemporaryBuf[1] := '~';
 
     end;
 
