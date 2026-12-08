@@ -1294,6 +1294,10 @@ end;
       begin
 
        if sty_stack(p) and (GetARG(p) = GetARG(i+2)) then Result := True;	// issue #314
+       if lab_a(p) and
+          tya(p+1) and
+	  and_ora_eor(p+2) and
+	  sta_stack(p+3) and (GetARG(p+3) = GetARG(i+2)) then Result := true;
 
        if and_stack(p) or local(p) or
           (sty_stack(p) and lab_a(p-1) and lda(p+1) and ora_stack(p+2)) or
@@ -1318,6 +1322,10 @@ end;
       begin
 
        if sty_stack(p) and (GetARG(p) = GetARG(i+2)) then Result := True;	// issue #314
+       if lab_a(p) and
+          tya(p+1) and
+	  and_ora_eor(p+2) and
+	  sta_stack(p+3) and (GetARG(p+3) = GetARG(i+2)) then Result := true;
 
        if ora_stack(p) or local(p) or
           (sty_stack(p) and lab_a(p-1) and lda(p+1) and ora_stack(p+2)) or
