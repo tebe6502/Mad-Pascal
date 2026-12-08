@@ -126,6 +126,27 @@ begin
        end;
 
 
+    if sty_bp_1(i+6) and									// sty :bp+1				; 6
+
+       sty_bp_1(i+1) and									// sty :bp+1				; 1
+
+       ldy(i) and										// ldy T+1				; 0
+//       sty_bp_1(i+1) and									// sty :bp+1				; 1
+       ldy(i+2) and										// ldy T				; 2
+       lda_a(i+3) and										// lda					; 3
+       and_ora_eor(i+4) and									// and|ora|eor				; 4
+       ldy(i+5) then										// ldy T+1				; 5
+//       sty_bp_1(i+6) then									// sty :bp+1				; 6
+     if (listing[i] = listing[i+5]) and
+        (listing[i+1] = listing[i+6]) then
+       begin
+	listing[i+5] := '';
+	listing[i+6] := '';
+
+	exit(false);
+       end;
+
+
     if sty_bp_1(i+7) and									// sty :bp+1				; 7
 
        sty_bp_1(i+1) and									// sty :bp+1				; 1
@@ -133,9 +154,9 @@ begin
        ldy(i) and										// ldy T+1				; 0
 //       sty_bp_1(i+1) and									// sty :bp+1				; 1
        ldy(i+2) and										// ldy T				; 2
-       lda(i+3) and										// lda					; 3
+       lda_a(i+3) and										// lda					; 3
        and_ora_eor(i+4) and									// and|ora|eor				; 4
-       (sta(i+5) or and_ora_eor(i+5)) and							// sta|and|ora|eor			; 5
+       (sta_a(i+5) or and_ora_eor(i+5)) and							// sta|and|ora|eor			; 5
        ldy(i+6) then										// ldy T+1				; 6
 //       sty_bp_1(i+7) then									// sty :bp+1				; 7
      if (listing[i] = listing[i+6]) and
@@ -155,7 +176,7 @@ begin
        ldy(i) and										// ldy T+1				; 0
 //       sty_bp_1(i+1) and									// sty :bp+1				; 1
        ldy(i+2) and										// ldy T				; 2
-       lda(i+3) and										// lda					; 3
+       lda_a(i+3) and										// lda					; 3
        and_ora_eor(i+4) and									// and|ora|eor				; 4
        and_ora_eor(i+5) and									// and|ora|eor				; 5
        sta(i+6) and										// sta					; 6
@@ -175,7 +196,7 @@ begin
 
        lda_a(i) and (iy(i) = false) and								// lda T				; 0
        sta_stack(i+1) and									// sta :STACKORIGIN+9			; 1
-       lda(i+2) and										// lda					; 2
+       lda_a(i+2) and (iy(i+2) = false) and							// lda					; 2
 //       sta_bp_1(i+3) and									// sta :bp+1				; 3
        ldy_stack(i+4) then									// ldy :STACKORIGIN+9			; 4
      if argMatch(i+1, i+4) then

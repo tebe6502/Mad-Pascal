@@ -805,7 +805,7 @@ begin
 
     if dex(i+9) and										// dex					; 9
 
-       lda_a(i+1) and										// lda					; 1
+       lda_a(i+1) and (lda_stack(i+1) = false) and						// lda					; 1
        sta_stack_prev_0x(i+2) and								// sta :STACKORIGIN-1,x			; 2
        lda_a(i+3) and										// lda					; 3
        sta_stack_prev_1x(i+4) and								// sta :STACKORIGIN-1+STACKWIDTH,x	; 4
