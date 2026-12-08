@@ -648,12 +648,36 @@ begin
       end;
 
 
+    if ldy(i) and										// ldy A				; 0
+       lda_adr(i+1) and										// lda adr.				; 1
+       sta_stack(i+2) and									// sta :STACKORIGIN+9			; 2
+       ldy(i+3) and										// ldy B				; 3
+       lda_adr(i+4) and										// lda adr.				; 4
+       sub_stack(i+5) then									// sub :STACKORIGIN+9			; 5
+     if argMatch(i+2, i+5) then
+      begin
+	listing_tmp[0] := listing[i+3];
+	listing_tmp[1] := listing[i+4];
+	listing_tmp[2] := listing[i];
+	listing_tmp[3] := #9'sub ' + GetARG(i+1);
+
+	listing[i] := listing_tmp[0];
+	listing[i+1] := listing_tmp[1];
+	listing[i+2] := listing_tmp[2];
+	listing[i+3] := listing_tmp[3];
+	listing[i+4] := '';
+	listing[i+5] := '';
+
+	exit(false);
+      end;
+
+
     if (ldy(i) or tay(i)) and									// tay|ldy A				; 0
        lda_adr(i+1) and										// lda adr.				; 1
        sta_stack(i+2) and									// sta :STACKORIGIN+9			; 2
        (ldy(i+3) or iny(i+3)) and								// iny|ldy B				; 3
        lda_adr(i+4) and										// lda adr.				; 4
-       (and_ora_eor_stack(i+5) or add_sub_stack(i+5)) then					// ora|and|eor|add|sub :STACKORIGIN+9	; 5
+       (and_ora_eor_stack(i+5) or add_stack(i+5)) then						// ora|and|eor|add :STACKORIGIN+9	; 5	issue #313
      if argMatch(i+2, i+5) then
       begin
 	listing[i+2] := '';
