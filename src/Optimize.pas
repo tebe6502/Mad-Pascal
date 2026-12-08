@@ -1288,9 +1288,13 @@ end;
       p: Integer;
     begin
 
-      Result := True;
+      Result := False;
 
       for p := i-1 downto 1 do
+      begin
+
+       if sty_stack(p) and (GetARG(p) = GetARG(i+2)) then Result := True;	// issue #314
+
        if and_stack(p) or local(p) or
           (sty_stack(p) and lab_a(p-1) and lda(p+1) and ora_stack(p+2)) or
           (sty_stack(p) and lab_a(p-1) and lda_stack(p+1)) or
@@ -1298,6 +1302,7 @@ end;
           (sty_stack(p) and lab_a(p-1) and (argMatch(p, i+2) = false)) or
           (tya(p) and (lab_a(p-1) = false) and (ora_stack(p+1) = false)) then exit(ExitTrick('test_AND', i, {$include %file%} ,{$include %line%} ,{$include %currentroutine%}));
 
+      end;
 
     end;
 
@@ -1307,15 +1312,21 @@ end;
       p: TListingIndex;
     begin
 
-      Result := True;
+      Result := False;
 
       for p := i - 1 downto 1 do
+      begin
+
+       if sty_stack(p) and (GetARG(p) = GetARG(i+2)) then Result := True;	// issue #314
+
        if ora_stack(p) or local(p) or
           (sty_stack(p) and lab_a(p-1) and lda(p+1) and ora_stack(p+2)) or
           (sty_stack(p) and lab_a(p-1) and lda_stack(p+1)) or
 	  (sty_stack(p) and lab_a(p-1) and ldy_1(p+1) and lda_stack(p+2) and argMatch(p, p+2)) or
           (sty_stack(p) and lab_a(p-1) and (argMatch(p, i+2) = false)) or
           (tya(p) and (lab_a(p-1) = false) and (ora_stack(p+1) = false)) then exit(ExitTrick('test_ORA', i, {$include %file%} ,{$include %line%} ,{$include %currentroutine%}));
+
+       end;
 
     end;
 
