@@ -1,3 +1,11 @@
+
+function opt_WHILE_AND(i: TListingIndex): Boolean;
+var p: integer;
+    tmp: string;
+begin
+
+  Result := True;
+
 // -----------------------------------------------------------------------------
 // ===				      WHILE AND.
 // -----------------------------------------------------------------------------
@@ -62,9 +70,12 @@
 	 Break;
 	end;
 
-	listing[i+3] := '';
+       listing[i+3] := '';
 
-       Result:=false; Break;
+       exit(False);
       end;
 
      end;
+
+
+end;		// function

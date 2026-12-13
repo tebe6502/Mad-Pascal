@@ -1032,21 +1032,22 @@ end;
 }
 
 
-      if opt_CMP_LT_GTEQ(i) = False then exit(False);
-      if opt_CMP_LTEQ(i) = False then exit(False);
-      if opt_CMP_GT(i) = False then exit(False);
-      if opt_CMP_NE_EQ(i) = False then exit(False);
-      if opt_CMP(i) = False then exit(False);
-      if opt_CMP_BRANCH(i) = False then exit(False);
-      if opt_STACK(i) = False then exit(False);
-      if opt_STACK_INX(i) = False then exit(False);
-      if opt_STACK_ADD(i) = False then exit(False);
-      if opt_STACK_CMP(i) = False then exit(False);
-      if opt_STACK_ADR(i) = False then exit(False);
-      if opt_STACK_AL_CL(i) = False then exit(False);
-      if opt_STACK_AX_CX(i) = False then exit(False);
-      if opt_STACK_EAX_ECX(i) = False then exit(False);
-      if opt_STACK_PRINT(i) = False then exit(False);
+      if opt_CMP_LT_GTEQ(i) = False then exit(ExitTrick('opt_CMP_LT_GTEQ', i, {$include %file%} ,{$include %line%} ,{$include %currentroutine%}));
+      if opt_CMP_LTEQ(i) = False then exit(ExitTrick('opt_CMP_LTEQ', i, {$include %file%} ,{$include %line%} ,{$include %currentroutine%}));
+      if opt_CMP_GT(i) = False then exit(ExitTrick('opt_CMP_GT', i, {$include %file%} ,{$include %line%} ,{$include %currentroutine%}));
+      if opt_CMP_NE_EQ(i) = False then exit(ExitTrick('opt_CMP_NE_EQ', i, {$include %file%} ,{$include %line%} ,{$include %currentroutine%}));
+      if opt_CMP(i) = False then exit(ExitTrick('opt_CMP', i, {$include %file%} ,{$include %line%} ,{$include %currentroutine%}));
+      if opt_CMP_BRANCH(i) = False then exit(ExitTrick('opt_CMP_BRANCH', i, {$include %file%} ,{$include %line%} ,{$include %currentroutine%}));
+
+      if opt_STACK(i) = False then exit(ExitTrick('opt_STACK', i, {$include %file%} ,{$include %line%} ,{$include %currentroutine%}));
+      if opt_STACK_INX(i) = False then exit(ExitTrick('opt_STACK_INX', i, {$include %file%} ,{$include %line%} ,{$include %currentroutine%}));
+      if opt_STACK_ADD(i) = False then exit(ExitTrick('opt_STACK_ADD', i, {$include %file%} ,{$include %line%} ,{$include %currentroutine%}));
+      if opt_STACK_CMP(i) = False then exit(ExitTrick('opt_STACK_CMP', i, {$include %file%} ,{$include %line%} ,{$include %currentroutine%}));
+      if opt_STACK_ADR(i) = False then exit(ExitTrick('opt_STACK_ADR', i, {$include %file%} ,{$include %line%} ,{$include %currentroutine%}));
+      if opt_STACK_AL_CL(i) = False then exit(ExitTrick('opt_STACK_AL_CL', i, {$include %file%} ,{$include %line%} ,{$include %currentroutine%}));
+      if opt_STACK_AX_CX(i) = False then exit(ExitTrick('opt_STACK_AX_CX', i, {$include %file%} ,{$include %line%} ,{$include %currentroutine%}));
+      if opt_STACK_EAX_ECX(i) = False then exit(ExitTrick('opt_STACK_EAX_ECX', i, {$include %file%} ,{$include %line%} ,{$include %currentroutine%}));
+      if opt_STACK_PRINT(i) = False then exit(ExitTrick('opt_STACK_PRINT', i, {$include %file%} ,{$include %line%} ,{$include %currentroutine%}));
 
     end;
 
@@ -1101,37 +1102,21 @@ end;
 
 
   procedure OptimizeAssignment;
-  var
-    k: Integer;
-
-
-    {$i include/opt6502/opt_STA_ADD.inc}
-    {$i include/opt6502/opt_STA_LDY.inc}
-    {$i include/opt6502/opt_STA_BP.inc}
-    {$i include/opt6502/opt_STA_LSR.inc}
-    {$i include/opt6502/opt_STA_IMUL.inc}
-    {$i include/opt6502/opt_STA_IMUL_CX.inc}
-    {$i include/opt6502/opt_STA_ZTMP.inc}
 
 
     function PeepholeOptimization_END: Boolean;
     var
-        i, p, k: Integer;
-        tmp, old: String;
-        yes, ok: Boolean;
+        i: TListingIndex;
     begin
 
       Result := True;
 
       Rebuild('PeepholeOptimization_END');
 
-      tmp := '';
-      old := '';
-
       for i := 0 to l - 1 do
       begin
 
-        {$i include/opt6502/opt_END_STA.inc}
+        if opt_END_STA(i) = False then exit(ExitTrick('opt_END_STA', i, {$include %file%} ,{$include %line%} ,{$include %currentroutine%}));
 
       end;
 
@@ -1173,29 +1158,6 @@ end;
       end;
 
     end;  //PeepholeOptimization_STA
-
-// -----------------------------------------------------------------------------
-
-    {$i include/opt65c02/opt_STZ.inc}
-
-    {$i include/opt6502/opt_LDA.inc}
-    {$i include/opt6502/opt_TAY.inc}
-    {$i include/opt6502/opt_LDY.inc}
-    {$i include/opt6502/opt_AND.inc}
-    {$i include/opt6502/opt_ORA.inc}
-    {$i include/opt6502/opt_EOR.inc}
-    {$i include/opt6502/opt_NOT.inc}
-    {$i include/opt6502/opt_ADD.inc}
-    {$i include/opt6502/opt_SUB.inc}
-    {$i include/opt6502/opt_LSR.inc}
-    {$i include/opt6502/opt_ASL.inc}
-    {$i include/opt6502/opt_SPL.inc}
-    {$i include/opt6502/opt_POKE.inc}
-    {$i include/opt6502/opt_BP.inc}
-    {$i include/opt6502/opt_BP_ADR.inc}
-    {$i include/opt6502/opt_BP2_ADR.inc}
-    {$i include/opt6502/opt_ADR.inc}
-    {$i include/opt6502/opt_FORTMP.inc}
 
 // -----------------------------------------------------------------------------
 
@@ -1280,12 +1242,11 @@ end;
   function OptimizeRelation(const CodeSize: Integer): Boolean;
   var
     p, i: TListingIndex;
-    tmp: String;
 
 
-    function test_AND(i: Integer): Boolean;
+    function test_AND(i: TListingIndex): Boolean;
     var
-      p: Integer;
+      p: TListingIndex;
     begin
 
       Result := False;
@@ -1338,6 +1299,15 @@ end;
 
     end;
 
+
+    {$i include/opt6502/opt_IF_AND.inc}
+    {$i include/opt6502/opt_IF_OR.inc}
+    {$i include/opt6502/opt_WHILE_AND.inc}
+    {$i include/opt6502/opt_WHILE_OR.inc}
+    {$i include/opt6502/opt_BOOLEAN_AND.inc}
+    {$i include/opt6502/opt_BOOLEAN_OR.inc}
+
+
   begin
 
     Result := True;
@@ -1358,8 +1328,6 @@ end;
 }
 
 
-// -----------------------------------------------------------------------------
-
       if opt_CMP_0(i) = False then exit(ExitTrick('opt_CMP_0', i, {$include %file%} ,{$include %line%} ,{$include %currentroutine%}));
 
       if opt_CMP_LOCAL(i) = False then exit(ExitTrick('opt_LOCAL', i, {$include %file%} ,{$include %line%} ,{$include %currentroutine%}));
@@ -1372,20 +1340,16 @@ end;
       if opt_CMP(i) = False then exit(ExitTrick('opt_CMP', i, {$include %file%} ,{$include %line%} ,{$include %currentroutine%}));
       if opt_CMP_BP2(i) = False then exit(ExitTrick('opt_CMP_BP2', i, {$include %file%} ,{$include %line%} ,{$include %currentroutine%}));
 
-      if opt_CMP_BRANCH(i) = False then exit(ExitTrick('opt_BRANCH', i, {$include %file%} ,{$include %line%} ,{$include %currentroutine%}));
+      if opt_CMP_BRANCH(i) = False then exit(ExitTrick('opt_CMP_BRANCH', i, {$include %file%} ,{$include %line%} ,{$include %currentroutine%}));
 
-      // -----------------------------------------------------------------------------
+      if opt_IF_AND(i) = False then exit(ExitTrick('opt_IF_AND', i, {$include %file%} ,{$include %line%} ,{$include %currentroutine%}));
+      if opt_IF_OR(i) = False then exit(ExitTrick('opt_IF_OR', i, {$include %file%} ,{$include %line%} ,{$include %currentroutine%}));
+      if opt_WHILE_AND(i) = False then exit(ExitTrick('opt_WHILE_AND', i, {$include %file%} ,{$include %line%} ,{$include %currentroutine%}));
+      if opt_WHILE_OR(i) = False then exit(ExitTrick('opt_WHILE_OR', i, {$include %file%} ,{$include %line%} ,{$include %currentroutine%}));
+      if opt_BOOLEAN_AND(i) = False then exit(ExitTrick('opt_BOOLEAN_AND', i, {$include %file%} ,{$include %line%} ,{$include %currentroutine%}));
+      if opt_BOOLEAN_OR(i) = False then exit(ExitTrick('opt_BOOLEAN_OR', i, {$include %file%} ,{$include %line%} ,{$include %currentroutine%}));
 
-      {$i include/opt6502/opt_IF_AND.inc}
-      {$i include/opt6502/opt_IF_OR.inc}
-      {$i include/opt6502/opt_WHILE_AND.inc}
-      {$i include/opt6502/opt_WHILE_OR.inc}
-      {$i include/opt6502/opt_BOOLEAN_AND.inc}
-      {$i include/opt6502/opt_BOOLEAN_OR.inc}
-
-      // -----------------------------------------------------------------------------
-
-    end;   // for
+    end;
 
 
     // remove empty '@', '@-' are not present
@@ -1468,13 +1432,6 @@ end;
 
   {$i include/opt6502/opt_IMUL_CL.inc}
 
-  {$i include/opt6502/opt_inline_POKE.inc}
-  {$i include/opt6502/opt_inline_PEEK.inc}
-
-  {$i include/opt6502/opt_FOR.inc}
-  {$i include/opt6502/opt_REG_A.inc}
-  {$i include/opt6502/opt_REG_BP2.inc}
-  {$i include/opt6502/opt_REG_Y.inc}
 
 begin        // OptimizeASM
 

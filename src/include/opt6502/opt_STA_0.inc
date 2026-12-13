@@ -333,23 +333,6 @@ begin
        end;
 
 
-    if sta_im_0(i+3) and									// sta #$00			; 3
-
-       mwy_bp2(i) and										// mwy ... :b2			; 0
-       ldy(i+1) and										// ldy				; 1
-       lda_bp2_y(i+2) and									// lda (:bp2),y			; 2
-//       sta_im_0(i+3) and									// sta #$00			; 3
-       (mvy(i+4) or ldy(i+4) or mwy(i+4)) then							// mvy|ldy|mwy			; 4
-     begin
-	listing[i]   := '';
-	listing[i+1] := '';
-	listing[i+2] := '';
-	listing[i+3] := '';
-
-	exit(false);
-     end;
-
-
 // -----------------------------------------------------------------------------
 
 
@@ -682,7 +665,6 @@ begin
        listing[i+1]:= '';
        exit(false);
      end;
-
 
 
 end;		// function

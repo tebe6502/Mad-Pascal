@@ -1,3 +1,11 @@
+
+function opt_IF_AND(i: TListingIndex): Boolean;
+var p: integer;
+    tmp: string;
+begin
+
+  Result := True;
+
 // -----------------------------------------------------------------------------
 // ===			optymalizacja IF AND.				  === //
 // -----------------------------------------------------------------------------
@@ -19,7 +27,7 @@
       listing[i+6] := '';
       listing[i+7] := #9'lda ' + GetARG(i+7);
 
-      Result:=false; Break;
+      exit(False);
      end;
 
 
@@ -39,7 +47,7 @@
       listing[i+5] := '';
       listing[i+6] := #9'lda ' + GetARG(i+6);
 
-      Result:=false; Break;
+      exit(False);
      end;
 
 
@@ -106,9 +114,12 @@
 	 Break;
 	end;
 
-	listing[i+3] := '';
+       listing[i+3] := '';
 
-       Result:=false; Break;
+       exit(False);
       end;
 
      end;
+
+
+end;		// function

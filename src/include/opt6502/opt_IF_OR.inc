@@ -1,4 +1,11 @@
 
+function opt_IF_OR(i: TListingIndex): Boolean;
+var p: integer;
+    tmp: string;
+begin
+
+  Result := True;
+
 // -----------------------------------------------------------------------------
 // ===			optymalizacja IF OR.				  === //
 // -----------------------------------------------------------------------------
@@ -21,7 +28,7 @@
       listing[i+7] := listing[i+8];
       listing[i+8] := '@';
 
-      Result:=false; Break;
+      exit(False);
      end;
 
 
@@ -41,9 +48,8 @@
       listing[i+4] := '';
       listing[i+5] := '';
 
-      Result:=false; Break;
+      exit(False);
      end;
-
 
 
 // -----------------------------------------------------------------------------
@@ -111,9 +117,12 @@
 	 Break;
 	end;
 
-	listing[i+3] := '';
+       listing[i+3] := '';
 
-       Result:=false; Break;
+       exit(False);
       end;
 
      end;
+
+
+end;		// function

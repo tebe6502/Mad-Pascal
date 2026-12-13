@@ -11963,7 +11963,7 @@ begin
     if (ConstVal = 127) and (ValType = TDataType.SHORTINTTOK) and (TokenAt(i + 1).Kind = TTokenKind.LETOK) then   // SHORTINT <= 127
     begin
         WarningAlwaysTrue(i + 2);
-    end; 
+    end;
 
 
     if cRight and (TokenAt(i + 1).Kind in [TTokenKind.LTTOK, TTokenKind.GTTOK]) and (ValType in IntegerTypes) then

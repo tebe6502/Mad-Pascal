@@ -657,6 +657,33 @@ begin
 // -----------------------------------------------------------------------------
 
 
+    if sty_im_0(i+7) and									// sty #$00				; 7
+
+       ldy_im_0(i) and										// ldy #$00				; 0
+												//					; 1
+       spl(i+2) and										// spl					; 2
+       dey(i+3) and										// dey					; 3
+       sta(i+4) and										// sta					; 4
+       sty_im_0(i+5) and									// sty #$00				; 5
+       sty_im_0(i+6) then									// sty #$00				; 6
+//       sty_im_0(i+7) then									// sty #$00				; 7
+     begin
+	listing[i] := '';
+
+	listing[i+2] := '';
+	listing[i+3] := '';
+
+	listing[i+5] := '';
+	listing[i+6] := '';
+	listing[i+7] := '';
+
+	exit(false);
+     end;
+
+
+// -----------------------------------------------------------------------------
+
+
   if spl(i+2) and										// spl					; 2
 
      ldy_im_0(i) and										// ldy #$00				; 0

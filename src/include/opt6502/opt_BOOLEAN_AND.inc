@@ -1,3 +1,12 @@
+
+
+function opt_BOOLEAN_AND(i: TListingIndex): Boolean;
+var p: integer;
+    tmp: string;
+begin
+
+  Result := True;
+
 // -----------------------------------------------------------------------------
 // ===				      BOOL AND.
 // -----------------------------------------------------------------------------
@@ -58,7 +67,10 @@
        listing[i+2] := #9'sne';
        listing[i+3] := 'l_' + IntToHex(CodeSize, 4) + 's'#9'lda #$00';
 
-       Result:=false; Break;
+       exit(False);
       end;
 
      end;
+
+
+end;		// function

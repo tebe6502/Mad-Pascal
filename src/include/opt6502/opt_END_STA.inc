@@ -1,3 +1,15 @@
+
+function opt_END_STA(i: TListingIndex): Boolean;
+var p, k: integer;
+    tmp, old: string;
+    ok, yes: Boolean;
+begin
+
+  Result := True;
+
+  tmp := '';
+  old := '';
+
 // -----------------------------------------------------------------------------
 // ===				      STA.
 // -----------------------------------------------------------------------------
@@ -5,9 +17,9 @@
      if (ADD_SUB_STACK(i) or ADC_SBC_STACK(i) or AND_ORA_EOR_STACK(i)) then		// add|sub|adc|sbc :STACKORIGIN
       begin
 
-	tmp:=GetARG(i);
+	tmp := GetARG(i);
 
-	for p:=i-1 downto 1 do
+	for p := i-1 downto 1 do
 	 if (pos(tmp, listing[p]) > 0) then begin
 
 	  if ((p>1) and sta_stack(p) and lda_a(p-1) and (lda_stack(p-1) = false) and (SKIP(p-2) = false) and (lda_bp2_y(p-1) = false)) or
@@ -17,9 +29,9 @@
 
 	   ok := false;
 	   if lda_im(p-1) = false then begin						// argument z LDA nie moze wystapic w przedziale p..i
-	    old:=copy(listing[p-1], 6-1, 256);
+	    old := copy(listing[p-1], 6-1, 256);
 
-	    for k:=p to i do
+	    for k := p to i do
 	     if pos(old, listing[k]) > 0 then begin ok := true; Break end;
 
 	   end;
@@ -38,7 +50,7 @@
 	    listing[p]   := '';
 	   end;
 
-	   Result:=false; Break;
+	   exit(False);
 	  end;
 
 	  Break;
@@ -46,7 +58,6 @@
 	 end else
 	  if ldy(p) or iny(p) or dey(p) or tay(p) or tya(p) or onBreak(p) then Break;
 
-	if Result = false then Break;
       end;
 
 
@@ -105,7 +116,7 @@
  	    listing[p]   := '';
 	   end;
 
-	   Result:=false; Break;
+	   exit(False);
 	  end;
 
 	  Break;
@@ -116,7 +127,6 @@
 	  else
 	  if onBreak(p) then Break;
 
-	if Result = false then Break;
       end;
 
 
@@ -160,7 +170,7 @@
 	    listing[p]   := '';
 	   end;
 
-	   Result:=false; Break;
+	   exit(False);
 	  end;
 
 	  Break;
@@ -168,7 +178,6 @@
 	 end else
 	  if onBreak(p) then Break;
 
-	if Result = false then Break;
        end;
 
 
@@ -212,7 +221,7 @@
 //	  listing[p-1] := '';		//!!! zachowac 'lda'
 //	  listing[p]   := '';
 
-	   Result:=false; Break;
+	   exit(False);
 
 	  end;
 
@@ -221,7 +230,6 @@
 	 end else
 	  if onBreak(p) then Break;
 
-	if Result = false then Break;
        end;
 
 
@@ -261,7 +269,7 @@
 	    listing[p]   := '';
 	   end;
 
-	   Result:=false; Break;
+	   exit(False);
 
 	  end;
 
@@ -270,7 +278,6 @@
 	 end else
 	  if onBreak(p) then Break;
 
-	if Result = false then Break;
        end;
 
 
@@ -303,7 +310,7 @@
 	   else begin
 	    listing[p] := '';
 
-	    Result:=false; Break;
+	    exit(False);
 	   end;
 
 	  end;
@@ -312,7 +319,6 @@
 	 end else
           if onBreak(p) then Break;
 
-	if Result = false then Break;
      end;
 
 
@@ -337,13 +343,12 @@
 	  listing[i]   := '';
 	  listing[i+1] := '';
 
-	  Result:=false; Break;
+	  exit(False);
 	 end else
 	  if (pos(tmp, listing[p]) = 6) or
 	     argMatch(i+1, p) or							// pos(listing[i+1] !!! tutaj nie jest mozliwe
 	     onBreak(p) then Break;
 
-	if Result = false then Break;
      end;
 
 
@@ -363,13 +368,12 @@
 	  listing[i]   := '';
 	  listing[i+1] := '';
 
-	  Result:=false; Break;
+	  exit(False);
 	 end else
 	  if (pos(GetARG(i), listing[p]) = 6) or
 	     argMatch(i+1, p) or							// pos(listing[i+1] !!! tutaj nie jest mozliwe
 	     onBreak(p) then Break;
 
-	if Result = false then Break;
      end;
 
 
@@ -407,7 +411,7 @@
 	   listing[p+8] := '';
 	   listing[p+9] := '';
 
-	   Result:=false; Break;
+	   exit(False);
 	  end;
 
 	  Break;
@@ -415,7 +419,6 @@
 	 end else
 	  if onBreak(p) then Break;
 
-	if Result = false then Break;
       end;
 
 
@@ -428,7 +431,7 @@
         argMatch(i+2, i+4) then
        begin
 
-        tmp:=listing[i+1];
+        tmp := listing[i+1];
 
         listing[i+1] := listing[i+2];
 
@@ -443,7 +446,7 @@
 
 	listing[p-1] := tmp;
 
-	Result:=false; Break;
+	exit(False);
        end;
 
 
@@ -482,7 +485,7 @@
 	   listing[p+2] := '';
 	   listing[p+3] := '';
 
-	   Result:=false; Break;
+	   exit(False);
 	  end;
 
 
@@ -528,7 +531,7 @@
 	   listing[p+2] := '';
 	   listing[p+3] := '';
 
-	   Result:=false; Break;
+	   exit(False);
 	  end;
 
 
@@ -559,7 +562,7 @@
 	   listing[p+1] := '';
 	   listing[p+2] := '';
 
-	   Result:=false; Break;
+	   exit(False);
 	  end;
 
 
@@ -593,7 +596,7 @@
 	   listing[p+2] := '';
 	   listing[p+3] := '';
 
-	   Result:=false; Break;
+	   exit(False);
 	  end;
 
 
@@ -617,7 +620,7 @@
 	   listing[p+8] := '';
 	   listing[p+9] := '';
 
-	   Result:=false; Break;
+	   exit(False);
 	  end;
 
 	  Break;
@@ -625,7 +628,6 @@
 	 end else
 	  if onBreak(p) then Break;
 
-	if Result = false then Break;
        end;
 
 
@@ -666,7 +668,7 @@
 
 	     listing[i+6] := #9'lda (:bp2),y';
 
-	     Result:=false; Break;
+	     exit(False);
 	    end;
 
 	  Break;
@@ -674,7 +676,6 @@
 	 end else
 	  if onBreak(p) then Break;
 
-	if Result = false then Break;
       end;
 
 
@@ -703,7 +704,7 @@
 	listing[i+4] := listing_tmp[3];
 	listing[i+5] := listing_tmp[4];
 
-//     	Result:=false; Break;
+//     	exit(False);
      end;
 
 
@@ -723,7 +724,7 @@
 	listing[i+4] := '';
 	listing[i+5] := '';
 
-      	Result:=false; Break;
+      	exit(False);
      end;
 
 
@@ -738,7 +739,7 @@
 	listing[i+2] := '';
 	listing[i+3] := '';
 
-      	Result:=false; Break;
+      	exit(False);
      end;
 
 
@@ -754,7 +755,7 @@
 	listing[i+3] := '';
 	listing[i+4] := '';
 
-      	Result:=false; Break;
+      	exit(False);
      end;
 
 
@@ -781,7 +782,7 @@
 	listing[i+7] := '';
 	listing[i+8] := '';
 
-      	Result:=false; Break;
+      	exit(False);
      end;
 
 
@@ -799,7 +800,7 @@
 	listing[i+3] := '';
 	listing[i+4] := '';
 
-      	Result:=false; Break;
+      	exit(False);
      end;
 
 
@@ -820,7 +821,7 @@
 	listing[i+1] := '';
 	listing[i+2] := '';
 
-      	Result:=false; Break;
+      	exit(False);
      end;
 
 
@@ -833,7 +834,7 @@
       begin
 	listing[i]   := '';
 	listing[i+2] := '';
-	Result:=false; Break;
+	exit(False);
       end;
 
 
@@ -841,7 +842,7 @@
        (lda_a(i+1) or mva(i+1) or mwa(i+1)) then					// lda|mva|mwa				; 1
      begin
       listing[i] := '';
-      Result:=false; Break;
+      exit(False);
      end;
 
 
@@ -849,7 +850,7 @@
        lda_a(i+1) and (iy(i+1) = false) then						// lda					; 1
      begin
       listing[i] := '';
-      Result:=false; Break;
+      exit(False);
      end;
 
 
@@ -857,7 +858,7 @@
        lda_a(i+1) and iy(i+1) then							// lda  ,y				; 1
      begin
       listing[i] := '';
-      Result:=false; Break;
+      exit(False);
      end;
 
 {
@@ -868,7 +869,7 @@
      begin
        listing[i+1] := '';
 
-       Result:=false; Break;
+       exit(False);
      end;
 }
 
@@ -887,7 +888,7 @@
 	listing[i+2] := #9'add ' + GetARG(i+2);
 	listing[i+3] := '';
 
-      	Result:=false; Break;
+      	exit(False);
      end;
 
 
@@ -920,7 +921,7 @@
 	listing[i+21] := '';
 	listing[i+22] := '';
 
-	Result:=false; Break;
+	exit(False);
       end;
 
 
@@ -940,7 +941,7 @@
 	listing[i+9] := '';
 	listing[i+10] := '';
 
-	Result:=false; Break;
+	exit(False);
        end;
 
 
@@ -961,7 +962,7 @@
 	listing[i+9] := '';
 	listing[i+10] := '';
 
-	Result:=false; Break;
+	exit(False);
        end;
 
 
@@ -982,7 +983,7 @@
 	listing[i+9] := '';
 	listing[i+10] := '';
 
-	Result:=false; Break;
+	exit(False);
        end;
 
 
@@ -1005,7 +1006,7 @@
 	listing[i+9] := '';
 	listing[i+10] := '';
 
-	Result:=false; Break;
+	exit(False);
        end;
 
 
@@ -1027,7 +1028,7 @@
 	listing[i+9] := '';
 	listing[i+10] := '';
 
-	Result:=false; Break;
+	exit(False);
        end;
 
 
@@ -1050,7 +1051,7 @@
 	listing[i] := '';
 	listing[i+1] := '';
 
-	Result:=false; Break;
+	exit(False);
        end;
 
 
@@ -1069,7 +1070,7 @@
 	listing[i]   := #9'lda ' + GetARG(i+1);
 	listing[i+1] := #9'lsr @';
 
-      	Result:=false; Break;
+      	exit(False);
      end;
 
 
@@ -1090,7 +1091,7 @@
 
 	listing[i+4] := '';
 
-      	Result:=false; Break;
+      	exit(False);
      end;
 
 
@@ -1103,7 +1104,7 @@
       begin
 	listing[i+1] := '';
 
-	Result:=false; Break;
+	exit(False);
       end;
 
 
@@ -1119,7 +1120,7 @@
      begin
 	listing[i+1] := '';
 
-	Result:=false; Break;
+	exit(False);
      end;
 
 
@@ -1130,7 +1131,7 @@
 	listing[i]   := #9'lda ' + GetARG(i+1);
 	listing[i+1] := '';
 
-	Result:=false; Break;
+	exit(False);
      end;
 
 
@@ -1141,7 +1142,7 @@
       begin
 	listing[i] := '';
 
-	Result:=false; Break;
+	exit(False);
       end;
 
 
@@ -1152,7 +1153,7 @@
       begin
 	listing[i] := '';
 
-	Result:=false; Break;
+	exit(False);
       end;
 
 
@@ -1162,7 +1163,7 @@
       begin
 	listing[i+1] := '';
 
-	Result:=false; Break;
+	exit(False);
       end;
 
 
@@ -1172,7 +1173,7 @@
       begin
 	listing[i+2] := '';
 
-	Result:=false; Break;
+	exit(False);
       end;
 
 
@@ -1183,7 +1184,7 @@
        begin
 	listing[i] := '';
 
-	Result:=false; Break;
+	exit(False);
        end;
 
 
@@ -1203,7 +1204,7 @@
       begin
 	listing[i] := '';
 
-	Result:=false; Break;
+	exit(False);
       end;
 
 
@@ -1216,7 +1217,7 @@
       begin
 	listing[i] := '';
 
-	Result:=false; Break;
+	exit(False);
       end;
 
 
@@ -1229,7 +1230,7 @@
       begin
 	listing[i] := '';
 
-	Result:=false; Break;
+	exit(False);
       end;
 
 
@@ -1241,7 +1242,7 @@
       begin
 	listing[i] := '';
 
-	Result:=false; Break;
+	exit(False);
       end;
 
 
@@ -1252,7 +1253,7 @@
       begin
 	listing[i+1] := '';
 
-	Result:=false; Break;
+	exit(False);
       end;
 
 
@@ -1265,7 +1266,7 @@
        begin
 	listing[i] := '';
 
-	Result:=false; Break;
+	exit(False);
        end;
 
 
@@ -1278,7 +1279,7 @@
        begin
 	listing[i] := '';
 
-	Result:=false; Break;
+	exit(False);
        end;
 
 
@@ -1291,7 +1292,7 @@
        begin
 	listing[i] := '';
 
-	Result:=false; Break;
+	exit(False);
        end;
 
 
@@ -1313,7 +1314,7 @@
       begin
 	listing[i] := '';
 
-	Result:=false; Break;
+	exit(False);
       end;
 
 
@@ -1328,7 +1329,7 @@
       begin
 	listing[i] := '';
 
-	Result:=false; Break;
+	exit(False);
       end;
 
 
@@ -1341,7 +1342,7 @@
       begin
 	listing[i] := '';
 
-	Result:=false; Break;
+	exit(False);
       end;
 
 
@@ -1354,7 +1355,7 @@
       begin
 	listing[i] := '';
 
-	Result:=false; Break;
+	exit(False);
       end;
 
 
@@ -1366,7 +1367,7 @@
       begin
 	listing[i] := '';
 
-	Result:=false; Break;
+	exit(False);
       end;
 
 
@@ -1378,7 +1379,7 @@
       begin
 	listing[i+1] := '';
 
-	Result:=false; Break;
+	exit(False);
       end;
 
 
@@ -1393,7 +1394,7 @@
 	listing[i+2] := '';
 	listing[i+3] := '';
 
-	Result:=false; Break;
+	exit(False);
      end;
 
 
@@ -1408,7 +1409,7 @@
 	listing[i+2] := '';
 	listing[i+3] := '';
 
-	Result:=false; Break;
+	exit(False);
      end;
 
 
@@ -1422,7 +1423,7 @@
        begin
 	listing[i] := '';
 
-	Result:=false; Break;
+	exit(False);
        end;
 
 
@@ -1437,7 +1438,7 @@
        begin
 	listing[i] := '';
 
-	Result:=false; Break;
+	exit(False);
        end;
 
 
@@ -1452,7 +1453,7 @@
        begin
 	listing[i] := '';
 
-	Result:=false; Break;
+	exit(False);
        end;
 
 
@@ -1466,7 +1467,7 @@
        begin
 	listing[i] := '';
 
-	Result:=false; Break;
+	exit(False);
        end;
 
 
@@ -1481,7 +1482,7 @@
        begin
 	listing[i] := '';
 
-	Result:=false; Break;
+	exit(False);
        end;
 
 
@@ -1503,7 +1504,7 @@
       begin
 	listing[i] := '';
 
-	Result:=false; Break;
+	exit(False);
       end;
 
 
@@ -1517,7 +1518,7 @@
       begin
 	listing[i] := '';
 
-	Result:=false; Break;
+	exit(False);
       end;
 
 
@@ -1531,7 +1532,7 @@
       begin
 	listing[i] := '';
 
-	Result:=false; Break;
+	exit(False);
       end;
 
 
@@ -1545,7 +1546,7 @@
       begin
 	listing[i] := '';
 
-	Result:=false; Break;
+	exit(False);
       end;
 
 
@@ -1558,7 +1559,7 @@
       begin
 	listing[i] := '';
 
-	Result:=false; Break;
+	exit(False);
       end;
 
 
@@ -1571,7 +1572,7 @@
       begin
 	listing[i+1] := '';
 
-	Result:=false; Break;
+	exit(False);
       end;
 
 
@@ -1584,7 +1585,7 @@
       begin
 	listing[i+1] := '';
 
-	Result:=false; Break;
+	exit(False);
       end;
 
 
@@ -1602,7 +1603,7 @@
 	  listing[i+4] := '';
 	  listing[i+5] := '';
 
-	  Result:=false; Break;
+	  exit(False);
 	end;
 
 
@@ -1616,7 +1617,7 @@
 	begin
 	  listing[i] := '';
 
-	  Result:=false; Break;
+	  exit(False);
 	end;
 
 
@@ -1632,7 +1633,7 @@
        begin
 	listing[i] := '';
 
-	Result:=false; Break;
+	exit(False);
        end;
 
 
@@ -1648,7 +1649,7 @@
        begin
 	listing[i] := '';
 
-	Result:=false; Break;
+	exit(False);
        end;
 
 
@@ -1664,7 +1665,7 @@
        begin
 	listing[i] := '';
 
-	Result:=false; Break;
+	exit(False);
        end;
 
 
@@ -1687,7 +1688,7 @@
       begin
 	listing[i] := '';
 
-	Result:=false; Break;
+	exit(False);
       end;
 
 
@@ -1702,7 +1703,7 @@
       begin
 	listing[i] := '';
 
-	Result:=false; Break;
+	exit(False);
       end;
 
 
@@ -1720,7 +1721,7 @@
       begin
 	listing[i+1] := '';
 
-	Result:=false; Break;
+	exit(False);
       end;
 
 
@@ -1739,7 +1740,7 @@
 	listing[i+5] := '';
 	listing[i+6] := '';
 
-	Result:=false; Break;
+	exit(False);
       end;
 
 
@@ -1753,7 +1754,7 @@
       begin
 	listing[i+1] := '';
 
-	Result:=false; Break;
+	exit(False);
       end;
 
 
@@ -1767,7 +1768,7 @@
       begin
 	listing[i+1] := '';
 
-	Result:=false; Break;
+	exit(False);
       end;
 
 
@@ -1781,7 +1782,7 @@
       begin
 	listing[i] := '';
 
-	Result:=false; Break;
+	exit(False);
       end;
 
 
@@ -1798,7 +1799,7 @@
        begin
 	listing[i] := '';
 
-	Result:=false; Break;
+	exit(False);
        end;
 
 
@@ -1816,7 +1817,7 @@
        begin
 	listing[i] := '';
 
-	Result:=false; Break;
+	exit(False);
        end;
 
 
@@ -1834,7 +1835,7 @@
 	listing[i]  := '';
 	listing[i+1]:= '';
 
-	Result:=false; Break;
+	exit(False);
        end;
 
 
@@ -1858,7 +1859,7 @@
       begin
 	listing[i] := '';
 
-	Result:=false; Break;
+	exit(False);
       end;
 
 
@@ -1873,7 +1874,7 @@
       begin
 	listing[i] := '';
 
-	Result:=false; Break;
+	exit(False);
       end;
 
 
@@ -1893,7 +1894,7 @@
       begin
 	listing[i+1] := '';
 
-	Result:=false; Break;
+	exit(False);
       end;
 
 
@@ -1908,7 +1909,7 @@
       begin
 	listing[i+1] := '';
 
-	Result:=false; Break;
+	exit(False);
       end;
 
 
@@ -1925,7 +1926,7 @@
        begin
 	listing[i] := '';
 
-	Result:=false; Break;
+	exit(False);
        end;
 
 
@@ -1944,7 +1945,7 @@
        begin
 	listing[i] := '';
 
-	Result:=false; Break;
+	exit(False);
        end;
 
 
@@ -1962,7 +1963,7 @@
        begin
 	listing[i] := '';
 
-	Result:=false; Break;
+	exit(False);
        end;
 
 
@@ -1987,7 +1988,7 @@
       begin
 	listing[i] := '';
 
-	Result:=false; Break;
+	exit(False);
       end;
 
 
@@ -2005,7 +2006,7 @@
       begin
 	listing[i] := '';
 
-	Result:=false; Break;
+	exit(False);
       end;
 
 
@@ -2021,7 +2022,7 @@
       begin
 	listing[i+1] := '';
 
-	Result:=false; Break;
+	exit(False);
       end;
 
 
@@ -2043,7 +2044,7 @@
       begin
 	listing[i+1] := '';
 
-	Result:=false; Break;
+	exit(False);
       end;
 
 
@@ -2071,7 +2072,7 @@
        begin
 	listing[i] := '';
 
-	Result:=false; Break;
+	exit(False);
        end;
 
 
@@ -2096,7 +2097,7 @@
       begin
 	listing[i] := '';
 
-	Result:=false; Break;
+	exit(False);
       end;
 
 
@@ -2113,7 +2114,7 @@
       begin
 	listing[i] := '';
 
-	Result:=false; Break;
+	exit(False);
       end;
 
 
@@ -2132,7 +2133,7 @@
       begin
 	listing[i] := '';
 
-	Result:=false; Break;
+	exit(False);
       end;
 
 
@@ -2156,7 +2157,7 @@
       begin
 	listing[i+1] := '';
 
-	Result:=false; Break;
+	exit(False);
       end;
 
 
@@ -2191,7 +2192,7 @@
       begin
 	listing[i+1] := '';
 
-	Result:=false; Break;
+	exit(False);
       end;
 
 
@@ -2236,7 +2237,7 @@
 	   listing[i+10]:= '';
 	  end;
 
-	  Result:=false; Break;
+	  exit(False);
 	end;
 
 
@@ -2267,7 +2268,7 @@
 	 listing[i+9] := #9'lda #$00';
 	end;
 
-	Result:=false; Break;
+	exit(False);
        end;
 
 
@@ -2303,7 +2304,7 @@
 	listing[i+2] := '';
 	listing[i+3] := '';
 
-	Result:=false; Break;
+	exit(False);
        end;
 
 
@@ -2340,7 +2341,7 @@
 	 listing[i+11] := '';
 	end;
 
-	Result:=false; Break;
+	exit(False);
        end;
 
 
@@ -2378,7 +2379,7 @@
 	listing[i]   := '';
 	listing[i+1] := '';
 
-	Result:=false; Break;
+	exit(False);
        end;
 
 
@@ -2405,7 +2406,7 @@
 	listing[i+4] := '';
 	listing[i+5] := '';
 
-	Result:=false; Break;
+	exit(False);
        end;
 
 
@@ -2433,7 +2434,7 @@
 	listing[i+8] := '';
 	listing[i+9] := '';
 
-	Result:=false; Break;
+	exit(False);
        end;
 
 
@@ -2447,7 +2448,7 @@
 	listing[i+1] := '';
 	listing[i+2] := '';
 
-	Result:=false; Break;
+	exit(False);
        end;
 
 
@@ -2460,7 +2461,7 @@
 
 	listing[i] := #9'asl @';
 
-	Result:=false; Break;
+	exit(False);
       end;
 
 
@@ -2473,5 +2474,8 @@
 	listing[i+1] := #9'ora ' + GetARG(i+1);
 	listing[i+2] := '';
 
-	Result:=false; Break;
+	exit(False);
        end;
+
+
+end;		// function

@@ -1,3 +1,11 @@
+
+function opt_BOOLEAN_OR(i: TListingIndex): Boolean;
+var p: integer;
+    tmp: string;
+begin
+
+  Result := True;
+
 // -----------------------------------------------------------------------------
 // ===				      BOOL OR.
 // -----------------------------------------------------------------------------
@@ -61,7 +69,10 @@
        listing[i+2] := #9'seq';
        listing[i+3] := 'l_' + IntToHex(CodeSize, 4) + 's'#9'lda #$01';
 
-       Result:=false; Break;
+       exit(False);
       end;
 
      end;
+
+
+end;		// function

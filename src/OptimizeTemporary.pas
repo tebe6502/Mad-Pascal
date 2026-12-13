@@ -208,6 +208,7 @@ var
   {$i include/opt6502/opt_TEMP_ZTMP.inc}
   {$i include/opt6502/opt_TEMP_UNROLL.inc}
   {$i include/opt6502/opt_TEMP_BOOLEAN_OR.inc}
+  {$i include/opt6502/opt_TEMP_MOD.inc}
 
 // -----------------------------------------------------------------------------
 
@@ -238,26 +239,7 @@ end;
   opt_TEMP_EAX;
   opt_TEMP_JMP;
   opt_TEMP_UNROLL;
-
-
-// -----------------------------------------------------------------------------
-
-    if (TemporaryBuf[0] = #9'jsr #$00') and						// jsr #$00				; 0
-       (TemporaryBuf[1] = #9'lda @BYTE.MOD.RESULT') then				// lda @BYTE.MOD.RESULT			; 1
-       begin
-	TemporaryBuf[0] := '~';
-	TemporaryBuf[1] := '~';
-       end;
-
-    if (TemporaryBuf[0] = #9'jsr #$00') and						// jsr #$00				; 0
-       (TemporaryBuf[1] = #9'ldy @BYTE.MOD.RESULT') then				// ldy @BYTE.MOD.RESULT			; 1
-       begin
-	TemporaryBuf[0] := #9'tay';
-	TemporaryBuf[1] := '~';
-       end;
-
-// -----------------------------------------------------------------------------
-
+  opt_TEMP_MOD;
 
   opt_TEMP_MOVE;
   opt_TEMP_FILL;
