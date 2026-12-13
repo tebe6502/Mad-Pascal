@@ -846,7 +846,7 @@ begin
      end;
 
 
-    if lda_a(i) and iy(i) and								// lda  ,y				; 0
+    if lda_y(i) and									// lda  ,y				; 0
        lda_a(i+1) and (iy(i+1) = false) then						// lda					; 1
      begin
       listing[i] := '';
@@ -854,8 +854,8 @@ begin
      end;
 
 
-    if lda_a(i) and iy(i) and								// lda  ,y				; 0
-       lda_a(i+1) and iy(i+1) then							// lda  ,y				; 1
+    if lda_y(i) and									// lda  ,y				; 0
+       lda_y(i+1) then									// lda  ,y				; 1
      begin
       listing[i] := '';
       exit(False);

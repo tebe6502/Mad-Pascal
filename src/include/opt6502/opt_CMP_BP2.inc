@@ -182,7 +182,7 @@ begin
        lda(i+1) and iy(i+1) and									// lda ,y				; 1	~lda adr.
        sta_stack(i+2) and									// sta :STACKORIGIN+9			; 2
 //       ldy(i+3) and										// ldy					; 3
-       lda_a(i+4) and iy(i+4) and								// lda ,y				; 4
+       lda_y(i+4) and										// lda ,y				; 4
        cmp_stack(i+5) then									// cmp :STACKORIGIN+10			; 5
     if argMatch(i+2, i+5) then
       begin
@@ -317,6 +317,46 @@ begin
 	listing[i+8] := '';
 
 	exit(false);
+      end;
+
+
+    if lab_a(i+11) and										//@					; 11
+
+       ldy_im(i) and										// ldy #				; 0
+       lda_bp2_y(i+1) and 									// lda (:bp2),y				; 1
+       sta_stack(i+2) and									// sta :STACKORIGIN			; 2
+       iny(i+3) and										// iny					; 3
+       lda_bp2_y(i+4) and 									// lda (:bp2),y				; 4
+       sta_stack(i+5) and									// sta :STACKORIGIN+STACKWIDTH		; 5
+       lda_stack(i+6) and									// lda :STACKORIGIN+STACKWIDTH		; 6
+       cmp(i+7) and										// cmp					; 7
+       bne_a(i+8) and										// bne @+				; 8
+       lda_stack(i+9) and									// lda :STACKORIGIN			; 9
+       cmp(i+10) then										// cmp					; 10
+//       lab_a(i+11) then									//@					; 11
+    if argMatch(i+2, i+9) and
+       argMatch(i+5, i+6) then
+      begin
+
+	if pos1(#9'ldy #$', i) then begin
+          p:=GetBYTE(i) + 1;
+ 	  listing[i] := #9'ldy #' + HexByte(p);
+	end else
+	  listing[i] := #9'ldy ' + GetARG(i) + '+$01';
+
+	listing[i+1] := listing[i+4];
+	listing[i+2] := listing[i+7];
+	listing[i+3] := #9'bne @+';
+	listing[i+4] := #9'dey';
+	listing[i+5] := #9'lda (:bp2),y';
+	listing[i+6] := listing[i+10];
+	listing[i+7] := '';
+	listing[i+8] := '';
+	listing[i+9] := '';
+	listing[i+10]:= '';
+
+	exit(false);
+
       end;
 
 
