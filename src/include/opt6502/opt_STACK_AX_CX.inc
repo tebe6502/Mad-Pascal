@@ -826,25 +826,18 @@ begin
      if stack_0x(i+11) and
 	stack_1x(i+12) then
      begin
-       listing[i+7] := #9'dex';
 
        if listing[i+13] = #9'jsr addAX_CX' then begin
          listing[i+8]  := listing[i+1];
          listing[i+9]  := #9'add ' + GetString(i+11);
-         listing[i+10] := #9'sta :STACKORIGIN,x';
          listing[i+11] := listing[i+3];
          listing[i+12] := #9'adc ' + GetString(i+12);
-         listing[i+13] := #9'sta :STACKORIGIN+STACKWIDTH,x';
        end else begin
          listing[i+8]  := listing[i+1];
          listing[i+9]  := #9'sub ' + GetString(i+11);
-         listing[i+10] := #9'sta :STACKORIGIN,x';
          listing[i+11] := listing[i+3];
          listing[i+12] := #9'sbc ' + GetString(i+12);
-         listing[i+13] := #9'sta :STACKORIGIN+STACKWIDTH,x';
        end;
-
-       listing[i+14] := '';
 
        listing[i+1] := '';
        listing[i+2] := '';
@@ -852,6 +845,12 @@ begin
        listing[i+4] := '';
        listing[i+5] := '';
        listing[i+6] := '';
+       listing[i+7] := #9'dex';
+
+       listing[i+10] := #9'sta :STACKORIGIN,x';
+
+       listing[i+13] := #9'sta :STACKORIGIN+STACKWIDTH,x';
+       listing[i+14] := '';
 
        exit(false);
      end;
@@ -871,27 +870,18 @@ begin
 	stack_2x(i+13) and
 	stack_3x(i+14) then
      begin
-       listing[i+7] := #9'dex';
 
        if listing[i+15] = #9'jsr addAX_CX' then begin
          listing[i+8]  := listing[i+1];
          listing[i+9]  := #9'add ' + GetString(i+11);
-         listing[i+10] := #9'sta :STACKORIGIN,x';
          listing[i+11] := listing[i+3];
          listing[i+12] := #9'adc ' + GetString(i+12);
-         listing[i+13] := #9'sta :STACKORIGIN+STACKWIDTH,x';
        end else begin
          listing[i+8]  := listing[i+1];
          listing[i+9]  := #9'sub ' + GetString(i+11);
-         listing[i+10] := #9'sta :STACKORIGIN,x';
          listing[i+11] := listing[i+3];
          listing[i+12] := #9'sbc ' + GetString(i+12);
-         listing[i+13] := #9'sta :STACKORIGIN+STACKWIDTH,x';
        end;
-
-       listing[i+14] := '';
-       listing[i+15] := '';
-       listing[i+16] := '';
 
        listing[i+1] := '';
        listing[i+2] := '';
@@ -899,6 +889,14 @@ begin
        listing[i+4] := '';
        listing[i+5] := '';
        listing[i+6] := '';
+       listing[i+7] := #9'dex';
+
+       listing[i+10] := #9'sta :STACKORIGIN,x';
+
+       listing[i+13] := #9'sta :STACKORIGIN+STACKWIDTH,x';
+       listing[i+14] := '';
+       listing[i+15] := '';
+       listing[i+16] := '';
 
        exit(false);
      end;
@@ -913,29 +911,55 @@ begin
      if stack_prev_2x(i+10) and
 	stack_prev_3x(i+11) then
      begin
-       listing[i+6] := #9'dex';
 
        if listing[i+12] = #9'jsr addAX_CX' then begin
-         listing[i+7]  := #9'lda :STACKORIGIN-1,x';
          listing[i+8]  := #9'add ' + GetString(i+1);
-         listing[i+9]  := #9'sta :STACKORIGIN-1,x';
-         listing[i+10] := #9'lda :STACKORIGIN-1+STACKWIDTH,x';
          listing[i+11] := #9'adc ' + GetString(i+3);
-         listing[i+12] := #9'sta :STACKORIGIN-1+STACKWIDTH,x';
        end else begin
-         listing[i+7]  := #9'lda :STACKORIGIN-1,x';
          listing[i+8]  := #9'sub ' + GetString(i+1);
-         listing[i+9]  := #9'sta :STACKORIGIN-1,x';
-         listing[i+10] := #9'lda :STACKORIGIN-1+STACKWIDTH,x';
          listing[i+11] := #9'sbc ' + GetString(i+3);
-         listing[i+12] := #9'sta :STACKORIGIN-1+STACKWIDTH,x';
        end;
 
        listing[i+1] := '';
        listing[i+2] := '';
        listing[i+3] := '';
-       listing[i+4]:= '';
-       listing[i+5]:= '';
+       listing[i+4] := '';
+       listing[i+5] := '';
+       listing[i+6] := #9'dex';
+       listing[i+7] := #9'lda :STACKORIGIN-1,x';
+
+       listing[i+9] := #9'sta :STACKORIGIN-1,x';
+       listing[i+10]:= #9'lda :STACKORIGIN-1+STACKWIDTH,x';
+
+       listing[i+12]:= #9'sta :STACKORIGIN-1+STACKWIDTH,x';
+
+       exit(false);
+     end;
+
+
+    if add_sub_AX_CX(i+10) and									// jsr addAX_CX|subAX_CX		; 10
+       dex(i+11) then										// dex					; 11
+     begin
+
+       if listing[i+10] = #9'jsr addAX_CX' then begin
+         listing[i+7] := #9'add ' + GetString(i+1);
+         listing[i+10]:= #9'adc ' + GetString(i+3);
+       end else begin
+         listing[i+7] := #9'sub ' + GetString(i+1);
+         listing[i+10]:= #9'sbc ' + GetString(i+3);
+       end;
+
+       listing[i+1] := '';
+       listing[i+2] := '';
+       listing[i+3] := '';
+       listing[i+4] := #9'dex';
+       listing[i+5] := #9'dex';
+       listing[i+6] := #9'lda :STACKORIGIN,x';
+
+       listing[i+8] := #9'sta :STACKORIGIN,x';
+       listing[i+9] := #9'lda :STACKORIGIN+STACKWIDTH,x';
+
+       listing[i+11]:= #9'sta :STACKORIGIN+STACKWIDTH,x';
 
        exit(false);
      end;
