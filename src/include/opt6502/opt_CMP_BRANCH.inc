@@ -1389,11 +1389,16 @@ begin
 
     if jne(i+1) and										// jne			; 1
 
-      (lda_im(i) and (lda_im_0(i) = false)) then						// lda #		; 0
+      lda_im(i) then										// lda #		; 0
 //       jne(i+1) then										// jne			; 1
       begin
+
+       if lda_im_0(i) then
+         listing[i+1] := ''
+       else
+         listing[i+1] := #9'jmp ' + GetARG(i+1);
+
        listing[i] := '';
-       listing[i+1] := #9'jmp ' + GetARG(i+1);
 
        exit(false);
       end;

@@ -1,6 +1,5 @@
 
 function opt_CMP(i: integer): Boolean;
-var p: integer;
 begin
 
     Result := true;
@@ -464,8 +463,7 @@ begin
        listing[i+4] := '';
        listing[i+5] := '';
 
-	for p:=i-1 downto 0 do
-	 if ldy_1(p) then begin listing[p]:=''; Break end;
+       rm_ldy_1(i);
 
        exit(false);
       end;

@@ -266,7 +266,7 @@ begin
       begin
 
 	if pos1(#9'ldy #$', i) then begin
-          p:=GetBYTE(i) + 1;
+          p := GetBYTE(i) + 1;
  	  listing[i] := #9'ldy #' + HexByte(p);
 	end else
 	  listing[i] := #9'ldy ' + GetARG(i) + '+$01';
@@ -302,7 +302,7 @@ begin
       begin
 
 	if pos1(#9'ldy #$', i) then begin
-          p:=GetBYTE(i) + 1;
+          p := GetBYTE(i) + 1;
  	  listing[i] := #9'ldy #' + HexByte(p);
 	end else
 	  listing[i] := #9'ldy ' + GetARG(i) + '+$01';
@@ -339,7 +339,7 @@ begin
       begin
 
 	if pos1(#9'ldy #$', i) then begin
-          p:=GetBYTE(i) + 1;
+          p := GetBYTE(i) + 1;
  	  listing[i] := #9'ldy #' + HexByte(p);
 	end else
 	  listing[i] := #9'ldy ' + GetARG(i) + '+$01';
@@ -376,7 +376,7 @@ begin
       begin
 
 	if pos1(#9'ldy #$', i) then begin
-          p:=GetBYTE(i) + 1;
+          p := GetBYTE(i) + 1;
  	  listing[i] := #9'ldy #' + HexByte(p);
 	end else
 	  listing[i] := #9'ldy ' + GetARG(i) + '+$01';
@@ -394,5 +394,76 @@ begin
 
 	exit(false);
       end;
+
+
+    if ldy_im_0(i) and										// ldy #$00				; 0
+       lda_bp2_y(i+1) and 									// lda (:bp2),y				; 1
+       sta_stack(i+2) and									// sta :STACKORIGIN			; 2
+       iny(i+3) and										// iny					; 3
+       lda_bp2_y(i+4) and 									// lda (:bp2),y				; 4
+       sta_stack(i+5) and									// sta :STACKORIGIN+STACKWIDTH		; 5
+       iny(i+6) and										// iny					; 6
+       lda_bp2_y(i+7) and 									// lda (:bp2),y				; 7
+       sta_stack(i+8) and									// sta :STACKORIGIN+STACKWIDTH*2	; 8
+       iny(i+9) and										// iny					; 9
+       lda_bp2_y(i+10) and 									// lda (:bp2),y				; 10
+       sta_stack(i+11) and									// sta :STACKORIGIN+STACKWIDTH*3	; 11
+       lda_stack(i+12) and									// lda :STACKORIGIN+STACKWIDTH*3	; 12
+       bmi_a(i+13) and										// bmi @+				; 13
+       ora_stack(i+14) and 									// ora :STACKORIGIN+STACKWIDTH*2	; 14
+       ora_stack(i+15) and 									// ora ::STACKORIGIN+STACKWIDTH		; 15
+       ora_stack(i+16) then 									// ora :STACKORIGIN			; 16
+    if argMatch(i+2, i+16) and
+       argMatch(i+5, i+15) and
+       argMatch(i+8, i+14) and
+       argMatch(i+11, i+12) then
+      begin
+	listing[i] := #9'ldy #$03';
+	listing[i+1] := #9'lda (:bp2),y';
+	listing[i+2] := #9'bmi @+';
+	listing[i+3] := #9'dey';
+	listing[i+4] := #9'ora (:bp2),y';
+	listing[i+5] := #9'dey';
+	listing[i+6] := #9'ora (:bp2),y';
+	listing[i+7] := #9'dey';
+	listing[i+8] := #9'ora (:bp2),y';
+	listing[i+9] := '';
+	listing[i+10]:= '';
+	listing[i+11]:= '';
+	listing[i+12]:= '';
+	listing[i+13]:= '';
+	listing[i+14]:= '';
+	listing[i+15]:= '';
+	listing[i+16]:= '';
+
+	exit(false);
+      end;
+
+
+    if ldy_im_0(i) and										// ldy #$00				; 0
+       lda_bp2_y(i+1) and 									// lda (:bp2),y				; 1
+       sta_stack(i+2) and									// sta :STACKORIGIN			; 2
+       iny(i+3) and										// iny					; 3
+       lda_bp2_y(i+4) and 									// lda (:bp2),y				; 4
+       sta_stack(i+5) and									// sta :STACKORIGIN+STACKWIDTH		; 5
+       lda_stack(i+6) and									// lda :STACKORIGIN+STACKWIDTH		; 6
+       bmi_a(i+7) and										// bmi @+				; 7
+       ora_stack(i+8) then 									// ora :STACKORIGIN			; 8
+    if argMatch(i+2, i+8) and
+       argMatch(i+5, i+6) then
+      begin
+	listing[i] := #9'ldy #$01';
+	listing[i+1] := #9'lda (:bp2),y';
+	listing[i+2] := #9'bmi @+';
+	listing[i+3] := #9'dey';
+	listing[i+4] := #9'ora (:bp2),y';
+	listing[i+5] := '';
+	listing[i+6] := '';
+	listing[i+7] := '';
+	listing[i+8] := '';
+
+	exit(false);
+      end;
+
 
 end;		// function

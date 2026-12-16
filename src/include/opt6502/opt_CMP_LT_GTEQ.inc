@@ -580,9 +580,6 @@ begin
  	 exit(false);
 	end else
 	if bpl(i+23) and (c = $80000000) then begin
-
-// !!! always TRUE !!!
-
 	 listing[i]   := '';
 	 listing[i+1] := '';
 	 listing[i+2] := '';

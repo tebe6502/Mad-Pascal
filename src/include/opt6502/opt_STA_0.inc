@@ -12,7 +12,7 @@ begin
     if (i = l - 1) and										// "samotna" instrukcja na koncu bloku
        (sta_stack(i) or sty_stack(i) or lda_a(i) or ldy(i) or and_ora_eor(i) or {iny(i) or}	// !!! 'iny' moze poprzedzac 'scc'
         lsr_stack(i) or asl_stack(i) or ror_stack(i) or rol_stack(i) or
-        lsr_a(i) or asl_a(i) or ror_a(i) or rol_a(i) or adc(i) or sbc(i)) then
+        lsr_a(i) or asl_a(i) or ror_a(i) or rol_a(i) or adc_sbc(i)) then
       begin
   	listing[i] := '';
 
@@ -34,7 +34,7 @@ begin
        jmp_l(i+1) and										// jmp l_
        (sta_stack(i) or sty_stack(i) or lda_a(i) or ldy(i) or and_ora_eor(i) or iny(i) or
         lsr_stack(i) or asl_stack(i) or ror_stack(i) or rol_stack(i) or
-        lsr_a(i) or asl_a(i) or ror_a(i) or rol_a(i) or adc(i) or sbc(i)) then
+        lsr_a(i) or asl_a(i) or ror_a(i) or rol_a(i) or adc_sbc(i)) then
       begin
   	listing[i] := '';
 
@@ -42,11 +42,21 @@ begin
       end;
 
 
-    if (i = l - 2) and										// "samotna" instrukcja na koncu bloku
-       sta_im_0(i) and
-       iny(i+1) then
+    if (i = l - 2) and
+       sta_im_0(i) and										// sta #$00			; 0
+       iny(i+1) then										// iny				; 1
       begin
   	listing[i]   := '';
+  	listing[i+1] := '';
+
+  	exit(false);
+      end;
+
+
+    if (i = l - 2) and
+       (lda_a(i) or sta_a(i)) and								// lda|sta			; 0
+       iny(i+1) then										// iny				; 1
+      begin
   	listing[i+1] := '';
 
   	exit(false);
@@ -90,7 +100,7 @@ begin
 
 
     if (i = l - 3) and
-       lda_bp2_y(i) and										// lda (:bp2),y			; 0
+       (lda_a(i) or sta_a(i)) and								// lda|sta			; 0
        iny(i+1) and										// iny				; 1
        sta_a(i+2) and (iy(i+2) = false) then							// sta				; 2
       begin

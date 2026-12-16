@@ -11960,7 +11960,20 @@ begin
     //  writeln(VarType,  ' | ', ValType,'/',RightValType,',',isZero,',',TokenAt(i + 1).Kind ,' : ', ConstVal);
 
 
-    if (ConstVal = 127) and (ValType = TDataType.SHORTINTTOK) and (TokenAt(i + 1).Kind = TTokenKind.LETOK) then   // SHORTINT <= 127
+
+    if (cardinal(ConstVal) = $80000000) and (ValType = TDataType.INTEGERTOK) and (TokenAt(i + 1).Kind = TTokenKind.GETOK) then   // INTEGERTOK >= $80000000
+    begin
+        WarningAlwaysTrue(i + 2);
+    end;
+
+
+    if (ConstVal = $7FFFFFFF) and (ValType = TDataType.INTEGERTOK) and (TokenAt(i + 1).Kind = TTokenKind.LETOK) then   // INTEGERTOK <= $7FFFFFFF
+    begin
+        WarningAlwaysTrue(i + 2);
+    end;
+
+
+    if (ConstVal = $7F) and (ValType = TDataType.SHORTINTTOK) and (TokenAt(i + 1).Kind = TTokenKind.LETOK) then		// SHORTINT <= $7F
     begin
         WarningAlwaysTrue(i + 2);
     end;
