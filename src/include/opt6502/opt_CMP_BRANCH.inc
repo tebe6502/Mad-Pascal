@@ -1,17 +1,5 @@
 
 function opt_CMP_BRANCH(i: integer): Boolean;
-
-
-  procedure rm_ldy_1;
-  var p: integer;
-  begin
-
-	for p:=i-1 downto 0 do
-	  if ldy_1(p) then begin listing[p]:=''; Break end;
-
-  end;
-
-
 begin
 
     Result := true;
@@ -526,7 +514,7 @@ begin
        listing[i+4] := '';
        listing[i+5] := '';
 
-       rm_ldy_1;
+       rm_ldy_1(i);
 
        exit(false);
       end;
@@ -551,7 +539,7 @@ begin
        listing[i+4] := '';
        listing[i+5] := '';
 
-       rm_ldy_1;
+       rm_ldy_1(i);
 
        exit(false);
       end;
@@ -574,7 +562,7 @@ begin
        listing[i+4] := '';
        listing[i+5] := '';
 
-       rm_ldy_1;
+       rm_ldy_1(i);
 
        exit(false);
       end;
@@ -597,7 +585,7 @@ begin
        listing[i+4] := '';
        listing[i+5] := '';
 
-       rm_ldy_1;
+       rm_ldy_1(i);
 
        exit(false);
       end;
@@ -622,7 +610,7 @@ begin
        listing[i+4] := '';
        listing[i+5] := '';
 
-       rm_ldy_1;
+       rm_ldy_1(i);
 
        exit(false);
       end;
@@ -651,7 +639,7 @@ begin
        listing[i+8] := '';
        listing[i+9] := '';
 
-       rm_ldy_1;
+       rm_ldy_1(i);
 
        exit(false);
       end;
@@ -681,7 +669,7 @@ begin
        listing[i+9] := '';
        listing[i+10] := '';
 
-       rm_ldy_1;
+       rm_ldy_1(i);
 
        exit(false);
       end;
@@ -714,7 +702,7 @@ begin
        listing[i+9] := '';
        listing[i+10] := '';
 
-       rm_ldy_1;
+       rm_ldy_1(i);
 
        exit(false);
       end;
@@ -741,7 +729,7 @@ begin
        listing[i+6] := '';
        listing[i+7] := '';
 
-       rm_ldy_1;
+       rm_ldy_1(i);
 
        exit(false);
       end;
@@ -769,7 +757,7 @@ begin
        listing[i+4] := '';
        listing[i+5] := '';
 
-       rm_ldy_1;
+       rm_ldy_1(i);
 
        exit(false);
       end;
@@ -791,7 +779,7 @@ begin
        listing[i+3] := '';
        listing[i+4] := '';
 
-       rm_ldy_1;
+       rm_ldy_1(i);
 
        exit(false);
       end;
@@ -816,7 +804,7 @@ begin
        listing[i+5] := '';
        listing[i+6] := '';
 
-       rm_ldy_1;
+       rm_ldy_1(i);
 
        exit(false);
       end;
@@ -840,7 +828,7 @@ begin
        listing[i+5] := '';
        listing[i+6] := '';
 
-       rm_ldy_1;
+       rm_ldy_1(i);
 
        exit(false);
       end;
@@ -863,7 +851,7 @@ begin
        listing[i+4] := '';
        listing[i+5] := '';
 
-       rm_ldy_1;
+       rm_ldy_1(i);
 
        exit(false);
       end;
@@ -886,7 +874,7 @@ begin
        listing[i+4] := '';
        listing[i+5] := '';
 
-       rm_ldy_1;
+       rm_ldy_1(i);
 
        exit(false);
       end;
@@ -909,7 +897,7 @@ begin
        listing[i+4] := '';
        listing[i+5] := '';
 
-       rm_ldy_1;
+       rm_ldy_1(i);
 
        exit(false);
       end;
@@ -934,7 +922,7 @@ begin
        listing[i+4] := '';
        listing[i+5] := '';
 
-       rm_ldy_1;
+       rm_ldy_1(i);
 
        exit(false);
      end;
@@ -959,7 +947,7 @@ begin
        listing[i+4] := '';
        listing[i+5] := '';
 
-       rm_ldy_1;
+       rm_ldy_1(i);
 
        exit(false);
      end;
@@ -982,7 +970,7 @@ begin
        listing[i+3] := '';
        listing[i+4] := '';
 
-       rm_ldy_1;
+       rm_ldy_1(i);
 
        exit(false);
      end;
@@ -1005,7 +993,7 @@ begin
        listing[i+3] := '';
        listing[i+4] := '';
 
-       rm_ldy_1;
+       rm_ldy_1(i);
 
        exit(false);
      end;
@@ -1028,7 +1016,7 @@ begin
        listing[i+3] := '';
        listing[i+4] := '';
 
-       rm_ldy_1;
+       rm_ldy_1(i);
 
        exit(false);
      end;
@@ -1051,7 +1039,7 @@ begin
       listing[i+3] := '';
       listing[i+4] := '';
 
-       rm_ldy_1;
+       rm_ldy_1(i);
 
       exit(false);
      end;
@@ -1077,7 +1065,7 @@ begin
       listing[i+4] := '';
       listing[i+5] := '';
 
-       rm_ldy_1;
+       rm_ldy_1(i);
 
       exit(false);
      end;
@@ -1103,7 +1091,7 @@ begin
       listing[i+4] := '';
       listing[i+5] := '';
 
-       rm_ldy_1;
+       rm_ldy_1(i);
 
       exit(false);
      end;

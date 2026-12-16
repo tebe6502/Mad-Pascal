@@ -308,6 +308,13 @@ var
   end;
 
 
+  procedure rm_ldy_1(const i: TListingIndex);
+  var p: TListingIndex;
+  begin
+     for p := i-1 downto 0 do
+      if ldy_1(p) then begin listing[p] := ''; Break end;
+  end;
+
 
   function LabelIsUsed(const i: TListingIndex): Boolean;                  // issue #91 fixed
 

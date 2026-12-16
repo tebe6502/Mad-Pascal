@@ -1,6 +1,5 @@
 
 function opt_CMP_NE_EQ(i: integer): Boolean;
-var p: integer;
 begin
 
     Result := true;
@@ -101,8 +100,7 @@ begin
        listing[i+4] := '';
        listing[i+5] := '';
 
-       for p:=i-1 downto 0 do
-	 if ldy_1(p) then begin listing[p]:=''; Break end;
+       rm_ldy_1(i);
 
        exit(false);
       end;
@@ -136,8 +134,7 @@ begin
        listing[i+8] := '';
        listing[i+9] := '';
 
-       for p:=i-1 downto 0 do
-	 if ldy_1(p) then begin listing[p]:=''; Break end;
+       rm_ldy_1(i);
 
        exit(false);
       end;
@@ -354,7 +351,7 @@ begin
 	listing[i+8] := #9'bne @+';
 	listing[i+9] := #9'lda ' + GetARG(i+10);
 	listing[i+10]:= #9'cmp ' + GetARG(i+11);
-	listing[i+11]:= '@'
+	listing[i+11]:= '@';
        end;
 
 	listing[i+12] := '';

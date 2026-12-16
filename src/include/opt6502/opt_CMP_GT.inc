@@ -1,7 +1,6 @@
 
 function opt_CMP_GT(i: integer): Boolean;
-var c: Int64;
-    p: integer;
+var c: cardinal;
     tmp: string;
 begin
 
@@ -82,13 +81,15 @@ begin
         exit(false);
        end else
        if c < $FFFFFFFF then begin
-        listing[i+1] := #9'cmp #' + Hex(byte((c+1) shr 24), 2);
+        inc(c);
 
-        listing[i+4] := #9'cmp #' + Hex(byte((c+1) shr 16), 2);
+        listing[i+1] := #9'cmp #' + HexByte(byte(c shr 24));
 
-        listing[i+7] := #9'cmp #' + Hex(byte((c+1) shr 8), 2);
+        listing[i+4] := #9'cmp #' + HexByte(byte(c shr 16));
 
-        listing[i+10] := #9'cmp #' + Hex(byte(c+1), 2);
+        listing[i+7] := #9'cmp #' + HexByte(byte(c shr 8));
+
+        listing[i+10] := #9'cmp #' + HexByte(byte(c));
 
 	listing[i+13] := '';
 
@@ -175,9 +176,11 @@ begin
 	 exit(false);
         end else
 	if c < $FFFF then begin									// faster than by SUB
-	 listing[i+1] := #9'cmp #' + Hex(byte((c+1) shr 8),2);
+	 inc(c);
 
-	 listing[i+4] := #9'cmp #' + Hex(byte(c+1),2);
+	 listing[i+1] := #9'cmp #' + HexByte(byte(c shr 8));
+
+	 listing[i+4] := #9'cmp #' + HexByte(byte(c));
 
 	 listing[i+7] := '';
 
@@ -229,9 +232,11 @@ begin
 	 exit(false);
         end else
 	if c < $FFFF then begin
-	 listing[i+1] := #9'cmp #' + Hex(byte((c+1) shr 8),2);
+	 inc(c);
 
-	 listing[i+4] := #9'cmp #' + Hex(byte(c+1),2);
+	 listing[i+1] := #9'cmp #' + HexByte(byte(c shr 8));
+
+	 listing[i+4] := #9'cmp #' + HexByte(byte(c));
 
 	 listing[i+6] := '';
 
@@ -328,9 +333,11 @@ begin
 	 exit(false);
 	end else
 	if c < $FFFF then begin
-	 listing[i+1] := #9'cmp #' + Hex(byte((c+1) shr 8),2);
+	 inc(c);
 
-	 listing[i+4] := #9'cmp #' + Hex(byte(c+1),2);
+	 listing[i+1] := #9'cmp #' + HexByte(byte(c shr 8));
+
+	 listing[i+4] := #9'cmp #' + HexByte(byte(c));
 
 	 listing[i+6] := '';
 
@@ -394,7 +401,9 @@ begin
 	c := GetBYTE(i+1);
 
 	if c < 255 then begin
-	 listing[i+1] := #9'cmp #' + Hex(byte(c+1), 2);
+	 inc(c);
+
+	 listing[i+1] := #9'cmp #' + HexByte(byte(c));
 
 	 listing[i+3] := '';
 
@@ -436,7 +445,9 @@ begin
 	c := GetBYTE(i+1);
 
 	if c < 255 then begin
-	 listing[i+1] := #9'cmp #' + Hex(byte(c+1), 2);
+	 inc(c);
+
+	 listing[i+1] := #9'cmp #' + HexByte(byte(c));
 
 	 listing[i+2] := '';
 
@@ -511,8 +522,7 @@ begin
 	listing[i+7] := '';
 	listing[i+8] := '';
 
-	for p:=i-1 downto 0 do
-	 if ldy_1(p) then begin listing[p]:=''; Break end;
+	rm_ldy_1(i);
 
 	exit(false);
       end;
@@ -538,26 +548,26 @@ begin
        ora_im_1(i+6) and									// ora #$01		; 6
        (listing[i+7] = 'L5') then								//L5			; 7
       begin
-        p := shortint(GetBYTE(i+2));
+        c := GetBYTE(i+2);
 
-	if p = 0 then begin
+	if c = 0 then begin
 	 listing[i] := listing[i+1];
 	 listing[i+1] := #9'smi';
 	 listing[i+2] := #9'bne @+';
 	 listing[i+3] := '';
 	 listing[i+4] := '';
 	end else
-	if p = 127 then begin
+	if c = 127 then begin
 	 listing[i] := '';
 	 listing[i+1] := '';
 	 listing[i+2] := '';
 	 listing[i+3] := '';
 	 listing[i+4] := #9'beq @+';
 	end else begin
-	 inc(p);
+	 inc(c);
 
 	 listing[i] := listing[i+1];
-	 listing[i+1] := #9'sub #' + HexByte(byte(p));
+	 listing[i+1] := #9'sub #' + HexByte(byte(c));
 	 listing[i+2] := #9'svc';
 	 listing[i+3] := #9'eor #$80';
 	 listing[i+4] := #9'bpl @+';
@@ -631,9 +641,9 @@ begin
        (listing[i+14] = 'L5') then								//L5			; 14
       begin
 
-        p := smallint(GetWORD(i+5, i+2));
+        c := GetWORD(i+5, i+2);
 
-	if p = 0 then begin
+	if c = 0 then begin
 	 listing[i+10] := '';
 	 listing[i+11] := '';
 	 listing[i+12] := '';
@@ -643,13 +653,13 @@ begin
 	 listing[i+16] := #9'sne';
 	 listing[i+17] := '@';
 	end else
-	if p < $7FFF then begin
-	 inc(p);
+	if smallint(c) < smallint($7FFF) then begin
+	 inc(c);
 
 	 listing[i+10] := listing[i+4];
-	 listing[i+11] := #9'cmp #' + HexByte(byte(p));
+	 listing[i+11] := #9'cmp #' + HexByte(byte(c));
 	 listing[i+12] := listing[i+1];
-	 listing[i+13] := #9'sbc #' + HexByte(byte(p shr 8));
+	 listing[i+13] := #9'sbc #' + HexByte(byte(c shr 8));
 	 listing[i+14] := #9'svc';
 	 listing[i+15] := #9'eor #$80';
 	 listing[i+16] := '';
@@ -730,7 +740,7 @@ begin
        lab_a(i+26) and										//@			; 26
        (sty(i+27) or tya(i+27)) and								// sty|tya		; 27
 
-       LOCAL(i) and										// .LOCAL		; 0	INTEGER > XXYYXXYY
+       LOCAL(i) and										// .LOCAL		; 0	INTEGER > #
        lda_a(i+1) and 										// lda E+3		; 1
        sub_im(i+2) and										// sub #		; 2
        bne_L4(i+3) and										// bne L4		; 3
@@ -920,8 +930,7 @@ begin
 	listing[i+23] := #9'jmi ' + GetARG(i+28);
 	listing[i+24] := #9'jeq ' + GetARG(i+28);
 
-        for p:=i-1 downto 0 do
-	 if ldy_1(p) then begin listing[p]:=''; Break end;
+	rm_ldy_1(i);
 
         listing[i+25] := '';
         listing[i+26] := '';

@@ -1,7 +1,6 @@
 
 function opt_CMP_LTEQ(i: integer): Boolean;
-var p: integer;
-    c: cardinal;
+var c: cardinal;
     tmp: string;
 begin
 
@@ -31,7 +30,7 @@ begin
        jne(i+13) and										// jne l_		; 13
        lab_a(i+14) then 									//@			; 14
      begin
-      c := cardinal(GetDWORD(i+10, i+7, i+4, i+1));
+      c := GetDWORD(i+10, i+7, i+4, i+1);
 
       if c = 0 then begin
        listing[i+1] := '';
@@ -111,16 +110,16 @@ begin
        jcc(i+6) and										// jcc l_		; 6
        jeq(i+7) then										// jeq l_		; 7
      begin
-      p := GetWORD(i+4, i+1);
+      c := GetWORD(i+4, i+1);
 
-      if (p > 0) and (p < $FFFF) then begin
-       inc(p);
+      if (c > 0) and (c < $FFFF) then begin
+       inc(c);
 
-       listing[i+1] := #9'cmp #' + HexByte(byte(p shr 8));
+       listing[i+1] := #9'cmp #' + HexByte(byte(c shr 8));
        listing[i+2] := listing[i+6];
 
-       if p and $ff <> 0 then
-         listing[i+4] := #9'cmp #' + HexByte(byte(p))
+       if c and $FF <> 0 then
+         listing[i+4] := #9'cmp #' + HexByte(byte(c))
        else begin
          listing[i+3] := '';				// cmp #$00 -> SEC -> dead code
          listing[i+4] := '';
@@ -153,9 +152,9 @@ begin
        jne(i+7) and										// jne l_		; 7
        lab_a(i+8) then 										//@			; 8
      begin
-      p := GetWORD(i+4, i+1);
+      c := GetWORD(i+4, i+1);
 
-      if p = 0 then begin
+      if c = 0 then begin
        listing[i+1] := '';
        listing[i+2] := listing[i+7];
 
@@ -167,19 +166,18 @@ begin
 
        exit(false);
       end else
-      if p < $FFFF then begin
+      if c < $FFFF then begin
+        inc(c);
 
-        inc(p);
+	listing[i+1] := #9'cmp #' + HexByte(byte(c shr 8));
 
-	listing[i+1] := #9'cmp #' + HexByte(byte(p shr 8));
-
-	if p and $ff = 0 then begin
+	if c and $FF = 0 then begin
 	 listing[i+2] := #9'sne';
 
 	 listing[i+4] := '';
 	 listing[i+5] := '';
 	end else
-	 listing[i+4] := #9'cmp #' + HexByte(byte(p));
+	 listing[i+4] := #9'cmp #' + HexByte(byte(c));
 
 	listing[i+6] := '';
 	listing[i+7] := #9'jcs ' + GetARG(i+7);
@@ -219,40 +217,20 @@ begin
        dey(i+8) then										// dey			; 8
 //       lab_a(i+9) then 									//@			; 9
       begin
+ 	tmp := GetARG(i);
 
-{ !!!
-	if cmp_im(i+1) and cmp_im(i+4) then begin
-         c := GetWORD(i+4, i+1);
+	listing[i]   := #9'lda ' + GetARG(i+1);
+	listing[i+1] := #9'cmp ' + tmp;
 
-	 if c < $FFFF then begin
-	  listing[i+1] := #9'cmp #' + HexByte(byte((c+1) shr 8));
+	tmp := GetARG(i+3);
 
-	  listing[i+4] := #9'cmp #' + HexByte(byte(c+1));
+	listing[i+3] := #9'lda ' + GetARG(i+4);
+	listing[i+4] := #9'cmp ' + tmp;
 
-	  listing[i+7] := '';
+	listing[i+6] := #9'bcs @+';
+	listing[i+7] := '';
 
-     	  exit(false);
-	 end;
-
-	end else begin
-}
- 	 tmp := GetARG(i);
-
-	 listing[i]   := #9'lda ' + GetARG(i+1);
-	 listing[i+1] := #9'cmp ' + tmp;
-
-	 tmp := GetARG(i+3);
-
-	 listing[i+3] := #9'lda ' + GetARG(i+4);
-	 listing[i+4] := #9'cmp ' + tmp;
-
-	 listing[i+6] := #9'bcs @+';
-	 listing[i+7] := '';
-
-	 exit(false);
-
-//	end;
-
+	exit(false);
       end;
 
 
@@ -290,9 +268,11 @@ begin
 	end else
 
 	if c < $FFFF then begin
-	  listing[i+1] := #9'cmp #' + HexByte(byte((c+1) shr 8));
+	  inc(c);
 
-	  listing[i+4] := #9'cmp #' + HexByte(byte(c+1));
+	  listing[i+1] := #9'cmp #' + HexByte(byte(c shr 8));
+
+	  listing[i+4] := #9'cmp #' + HexByte(byte(c));
 
 	  listing[i+7] := '';
 
@@ -313,17 +293,19 @@ begin
        jne(i+3) then										// jne l_		; 3
 //       lab_a(i+4) then									//@			; 4
      begin
-      p := GetBYTE(i+1);
+      c := GetBYTE(i+1);
 
-      if p = 0 then begin
+      if c = 0 then begin
        listing[i+2] := '';
 
        listing[i+4] := '';
 
        exit(false);
       end else
-      if p < $FF then begin
-	listing[i+1] := #9'cmp #' + HexByte(byte(p+1));
+      if c < $FF then begin
+        inc(c);
+
+	listing[i+1] := #9'cmp #' + HexByte(byte(c));
 
 	listing[i+2] := '';
 	listing[i+3] := #9'jcs ' + GetARG(i+3);
@@ -404,16 +386,16 @@ begin
        ora_im_1(i+6) and									// ora #$01		; 6
        (listing[i+7] = 'L5') then								//L5			; 7
       begin
-        p := shortint(GetBYTE(i+2));
+        c := GetBYTE(i+2);
 
-	if p = 0 then begin
+	if c = 0 then begin
 	 listing[i+4] := listing[i+1];
 	 listing[i+5] := '';
 	 listing[i+6] := '';
 	 listing[i+7] := '';
 	 listing[i+8] := '';
 	end else
-	if p = -128 then begin
+	if c = $80 then begin
 	 listing[i+4] := listing[i+1];
 	 listing[i+5] := #9'cmp #$80';
 	 listing[i+6] := #9'beq @+';
@@ -422,7 +404,7 @@ begin
 	 listing[i+9] := '';
 	 listing[i+10]:= '';
 	end else
-	if p = 127 then begin
+	if c = $7F then begin
 	 listing[i+4] := '';
 	 listing[i+5] := '';
 	 listing[i+6] := '';
@@ -433,10 +415,10 @@ begin
 	 listing[i+11]:= '';
 	 listing[i+12]:= '';
 	end else begin
-	 inc(p);
+	 inc(c);
 
 	 listing[i+4] := listing[i+1];
-	 listing[i+5] := #9'sub #' + HexByte(byte(p));
+	 listing[i+5] := #9'sub #' + HexByte(byte(c));
 	 listing[i+6] := #9'svc';
 	 listing[i+7] := #9'eor #$80';
 	 listing[i+8] := #9'bmi @+';
@@ -509,9 +491,9 @@ begin
        ora_im_1(i+13) and									// ora #$01		; 13
        (listing[i+14] = 'L5') then								//L5			; 14
       begin
-        p := GetWORD(i+5, i+2);
+        c := GetWORD(i+5, i+2);
 
-        if p = 0 then begin
+        if c = 0 then begin
 	  listing[i+10] := '';
 	  listing[i+11] := '';
 	  listing[i+12] := '';
@@ -521,7 +503,7 @@ begin
 	  listing[i+16] := #9'ora ' + GetARG(i+4);
 	  listing[i+17] := #9'seq';
         end else
-        if p = $8000 then begin
+        if c = $8000 then begin
 	  listing[i+10] := '';
 	  listing[i+11] := '';
 	  listing[i+12] := '';
@@ -533,7 +515,7 @@ begin
 	  listing[i+18] := '@';
 	  listing[i+19] := #9'dey';
         end else
-        if p = $7FFF then begin
+        if c = $7FFF then begin
 	  listing[i+10] := '';
 	  listing[i+11] := '';
 	  listing[i+12] := '';
@@ -545,12 +527,12 @@ begin
 	  listing[i+18] := '';
 	  listing[i+19] := '';
         end else begin
-          inc(p);
+          inc(c);
 
 	  listing[i+10] := listing[i+4];
-	  listing[i+11] := #9'cmp #' + HexByte(byte(p));
+	  listing[i+11] := #9'cmp #' + HexByte(byte(c));
 	  listing[i+12] := listing[i+1];
-	  listing[i+13] := #9'sbc #' + HexByte(byte(p shr 8));
+	  listing[i+13] := #9'sbc #' + HexByte(byte(c shr 8));
 	  listing[i+14] := #9'svc';
 	  listing[i+15] := #9'eor #$80';
 	  listing[i+16] := #9'bmi @+';
@@ -684,6 +666,35 @@ begin
 
 	  exit(false);
 	end else
+	if c = $80000000 then begin
+	  listing[i]   := listing[i+1];
+	  listing[i+1] := #9'eor #$80';
+	  listing[i+2] := #9'ora ' + GetARG(i+4);
+	  listing[i+3] := #9'ora ' + GetARG(i+7);
+	  listing[i+4] := #9'ora ' + GetARG(i+10);
+	  listing[i+5] := #9'beq @+';
+	  listing[i+6] := '';
+	  listing[i+7] := '';
+	  listing[i+8] := '';
+	  listing[i+9] := '';
+	  listing[i+10] := '';
+	  listing[i+11] := '';
+	  listing[i+12] := '';
+	  listing[i+13] := '';
+	  listing[i+14] := '';
+	  listing[i+15] := '';
+	  listing[i+16] := '';
+	  listing[i+17] := '';
+	  listing[i+18] := '';
+	  listing[i+19] := '';
+	  listing[i+20] := '';
+	  listing[i+21] := '';
+	  listing[i+22] := '';
+	  listing[i+23] := '';
+	  listing[i+24] := '';
+
+	  exit(false);
+	end else
 	if c = $7FFFFFFF then begin
 	  listing[i] := #9'lda #$00';
 	  listing[i+1] := '';
@@ -780,8 +791,7 @@ begin
           listing[i+24] := #9'jeq ' + GetARG(i+28);
 	end;
 
-        for p:=i-1 downto 0 do
-	 if ldy_1(p) then begin listing[p]:=''; Break end;
+	rm_ldy_1(i);
 
         listing[i+25] := '';
         listing[i+26] := '';

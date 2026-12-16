@@ -1,6 +1,6 @@
 
 function opt_CMP_LT_GTEQ(i: integer): Boolean;
-var p, k: integer;
+var c: cardinal;
 begin
 
     Result := true;
@@ -88,9 +88,9 @@ begin
        jcc(i+6) and										// jcc l_		; 6
        (SKIP(i+7) = false) then									//~SKIP			; 7
       begin
-	k := GetWORD(i+4, i+1);
+	c := GetWORD(i+4, i+1);
 
-	if k = 0 then begin
+	if c = 0 then begin
 	 listing[i]    := '';
 	 listing[i+1]  := '';
 	 listing[i+2]  := '';
@@ -279,23 +279,23 @@ begin
        ora_im_1(i+6) and									// ora #$01		; 6
        (listing[i+7] = 'L5') then								//L5			; 7
       begin
- 	p := shortint(GetBYTE(i+2));
+ 	c := GetBYTE(i+2);
 
-	if p = 0 then begin
+	if c = 0 then begin
 	 listing[i] := listing[i+1];
 	 listing[i+1] := listing[i+9];
 	 listing[i+2] := '';
 	 listing[i+3] := '';
 	 listing[i+4] := '';
 	end else
-	if bpl(i+9) and (p = 127) then begin
+	if bpl(i+9) and (c = $7F) then begin
 	 listing[i] := listing[i+1];
 	 listing[i+1] := #9'cmp #$7F';
 	 listing[i+2] := #9'beq @+';
 	 listing[i+3] := '';
 	 listing[i+4] := '';
 	end else
-	if bmi(i+9) and (p = -128) then begin
+	if bmi(i+9) and (c = $80) then begin
 	 listing[i] := #9'beq @+';
 	 listing[i+1] := '';
 	 listing[i+2] := '';
@@ -376,9 +376,9 @@ begin
        ora_im_1(i+13) and									// ora #$01		; 13
        (listing[i+14] = 'L5') then								//L5			; 14
       begin
-        p := smallint(GetWORD(i+5, i+2));
+        c := GetWORD(i+5, i+2);
 
-	if p = 0 then begin
+	if c = 0 then begin
 	 listing[i+10] := '';
 	 listing[i+11] := '';
 	 listing[i+12] := '';
@@ -386,7 +386,7 @@ begin
 	 listing[i+14] := '';
 	 listing[i+15] := listing[i+1];
 	end else
-	if p <> Low(smallint) then begin
+	if smallint(c) <> Low(smallint) then begin
 	 listing[i+10] := listing[i+4];
 	 listing[i+11] := listing[i+5];
 	 listing[i+12] := listing[i+1];
@@ -440,9 +440,9 @@ begin
        ora_im_1(i+13) and									// ora #$01		; 13
        (listing[i+14] = 'L5') then								//L5			; 14
       begin
-        p := smallint(GetWORD(i+5, i+2));
+        c := GetWORD(i+5, i+2);
 
-	if p = 0 then begin
+	if c = 0 then begin
 	 listing[i+10] := '';
 	 listing[i+11] := '';
 	 listing[i+12] := '';
@@ -550,9 +550,9 @@ begin
        ora_im_1(i+20) and									// ora #$01		; 20
        (listing[i+21] = 'L5') then								//L5			; 21
       begin
-        p := GetBYTE(i+11) + GetBYTE(i+8) shl 8 + GetBYTE(i+5) shl 16 + GetBYTE(i+2) shl 24;
+        c := GetDWORD(i+11, i+8, i+5, i+2);
 
-	if p = 0 then begin
+	if c = 0 then begin
 	 listing[i]   := '';
 
 	 listing[i+2] := '';
@@ -579,7 +579,38 @@ begin
 
  	 exit(false);
 	end else
-	if bmi(i+23) and (p = low(integer)) then begin
+	if bpl(i+23) and (c = $80000000) then begin
+
+// !!! always TRUE !!!
+
+	 listing[i]   := '';
+	 listing[i+1] := '';
+	 listing[i+2] := '';
+	 listing[i+3] := '';
+	 listing[i+4] := '';
+	 listing[i+5] := '';
+	 listing[i+6] := '';
+	 listing[i+7] := '';
+	 listing[i+8] := '';
+	 listing[i+9] := '';
+	 listing[i+10] := '';
+	 listing[i+11] := '';
+	 listing[i+12] := '';
+	 listing[i+13] := '';
+	 listing[i+14] := '';
+	 listing[i+15] := '';
+	 listing[i+16] := '';
+	 listing[i+17] := '';
+	 listing[i+18] := '';
+	 listing[i+19] := '';
+	 listing[i+20] := '';
+	 listing[i+21] := '';
+	 listing[i+22] := #9'lda #$01';
+	 listing[i+23] := #9'bne @+';
+
+	 exit(false);
+	end else
+	if bmi(i+23) and (integer(c) = low(integer)) then begin
 	 listing[i]   := '';
 	 listing[i+1] := '';
 	 listing[i+2] := '';
@@ -603,7 +634,6 @@ begin
 	 listing[i+20] := '';
 	 listing[i+21] := '';
 	 listing[i+22] := '';
-
 	 listing[i+23] := #9'beq @+';
 
 	 exit(false);
@@ -691,8 +721,7 @@ begin
 
 	end;
 
-        for p:=i-1 downto 0 do
-	 if ldy_1(p) then begin listing[p]:=''; Break end;
+	rm_ldy_1(i);
 
         listing[i+24] := '';
         listing[i+25] := '';
