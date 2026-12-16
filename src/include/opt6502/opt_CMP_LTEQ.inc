@@ -653,36 +653,64 @@ begin
        ora_im_1(i+20) and									// ora #$01		; 20
        (listing[i+21] = 'L5') then								//L5			; 21
       begin
+	c := GetDWORD(i+11, i+8, i+5,  i+2);
 
-        if sub_im_0(i+2) and cmp_im_0(i+5) and cmp_im_0(i+8) and cmp_im_0(i+11) then begin
-	 listing[i]   := listing[i+1];
-	 listing[i+1] := #9'bmi @+';
-	 listing[i+2] := #9'ora ' + GetARG(i+4);
-	 listing[i+3] := #9'ora ' + GetARG(i+7);
-	 listing[i+4] := #9'ora ' + GetARG(i+10);
-	 listing[i+5] := #9'seq';
-	 listing[i+6] := '';
+        if c = 0 then begin
+	  listing[i]   := listing[i+1];
+	  listing[i+1] := #9'bmi @+';
+	  listing[i+2] := #9'ora ' + GetARG(i+4);
+	  listing[i+3] := #9'ora ' + GetARG(i+7);
+	  listing[i+4] := #9'ora ' + GetARG(i+10);
+	  listing[i+5] := #9'seq';
+	  listing[i+6] := '';
+	  listing[i+7] := '';
+	  listing[i+8] := '';
+	  listing[i+9] := '';
+	  listing[i+10] := '';
+	  listing[i+11] := '';
+	  listing[i+12] := '';
+	  listing[i+13] := '';
+	  listing[i+14] := '';
+	  listing[i+15] := '';
+	  listing[i+16] := '';
+	  listing[i+17] := '';
+	  listing[i+18] := '';
+	  listing[i+19] := '';
+	  listing[i+20] := '';
+	  listing[i+21] := '';
+	  listing[i+22] := '';
+	  listing[i+23] := '';
+	  listing[i+24] := '';
 
-	 listing[i+7] := '';
-	 listing[i+8] := '';
-	 listing[i+9] := '';
-	 listing[i+10] := '';
-	 listing[i+11] := '';
-	 listing[i+12] := '';
-	 listing[i+13] := '';
-	 listing[i+14] := '';
-	 listing[i+15] := '';
-	 listing[i+16] := '';
-	 listing[i+17] := '';
-	 listing[i+18] := '';
-	 listing[i+19] := '';
-	 listing[i+20] := '';
-	 listing[i+21] := '';
-	 listing[i+22] := '';
-	 listing[i+23] := '';
-	 listing[i+24] := '';
+	  exit(false);
+	end else
+	if c = $7FFFFFFF then begin
+	  listing[i] := #9'lda #$00';
+	  listing[i+1] := '';
+	  listing[i+2] := '';
+	  listing[i+3] := '';
+	  listing[i+4] := '';
+	  listing[i+5] := '';
+	  listing[i+6] := '';
+	  listing[i+7] := '';
+	  listing[i+8] := '';
+	  listing[i+9] := '';
+	  listing[i+10] := '';
+	  listing[i+11] := '';
+	  listing[i+12] := '';
+	  listing[i+13] := '';
+	  listing[i+14] := '';
+	  listing[i+15] := '';
+	  listing[i+16] := '';
+	  listing[i+17] := '';
+	  listing[i+18] := '';
+	  listing[i+19] := '';
+	  listing[i+20] := '';
+	  listing[i+21] := '';
+	  listing[i+22] := '';
+	  listing[i+23] := '';
 
-	 exit(false);
+	  exit(false);
         end else begin
 
 	 if (i > 0) and ldy_1(i-1) and
