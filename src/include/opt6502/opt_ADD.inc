@@ -1350,6 +1350,46 @@ begin
      end;
 
 
+    if //lda_a(i) and (lda_im(i) = false) and						// lda					; 0
+       add_im(i+1) and 									// add #				; 1
+       sta_stack(i+2) and								// sta :STACKORIGIN			; 2
+       lda_stack(i+3) and								// lda :STACKORIGIN			; 3
+       sub_im(i+4) and 									// sub #				; 4
+       sta_stack(i+5) and								// sta :STACKORIGIN			; 5
+											//					; 6
+       (sbc(i+7) = false) then								//~sbc					; 7
+     begin
+      p := GetBYTE(i+1) - GetBYTE(i+4);
+
+      listing[i+1] := #9'add #' + HexByte(byte(p));
+      listing[i+2] := '';
+      listing[i+3] := '';
+      listing[i+4] := '';
+
+      exit(false);
+     end;
+
+
+    if //lda_a(i) and (lda_im(i) = false) and						// lda					; 0
+       sub_im(i+1) and 									// sub #				; 1
+       sta_stack(i+2) and								// sta :STACKORIGIN			; 2
+       lda_stack(i+3) and								// lda :STACKORIGIN			; 3
+       add_im(i+4) and 									// add #				; 4
+       sta_stack(i+5) and								// sta :STACKORIGIN			; 5
+											//					; 6
+       (adc(i+7) = false) then								//~adc					; 7
+     begin
+      p := -GetBYTE(i+1) + GetBYTE(i+4);
+
+      listing[i+1] := #9'add #' + HexByte(byte(p));
+      listing[i+2] := '';
+      listing[i+3] := '';
+      listing[i+4] := '';
+
+      exit(false);
+     end;
+
+
     if lda_im(i) and 									// lda #				; 0
        add_im(i+1) and									// add #				; 1
        sta_a(i+2) and									// sta					; 2

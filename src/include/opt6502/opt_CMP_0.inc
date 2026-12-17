@@ -72,6 +72,7 @@ begin
        lda(i+4) then										// lda				; 4
      begin
 	listing[i] := '';
+
 	listing[i+2] := '';
 	listing[i+3] := '';
 
@@ -216,6 +217,20 @@ begin
 
 	exit(false);
        end;
+
+
+    if ldy_1(i) and										// ldy #1			; 0
+       cmp_im_0(i+1) and									// cmp #$00			; 1
+       bcs_a(i+2) and										// bcs @+			; 2
+       dey(i+3) and 										// dey				; 3
+       lab_a(i+4) then										//@				; 4
+      begin
+       listing[i+1] := '';
+       listing[i+2] := '';
+       listing[i+3] := '';
+
+       exit(false);
+      end;
 
 
     if ldy_1(i+2) and										// ldy #1			; 2
