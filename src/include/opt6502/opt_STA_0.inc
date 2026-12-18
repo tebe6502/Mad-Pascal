@@ -21,8 +21,8 @@ begin
 
 
     if (i = l - 2) and
-       SKIP(i+1) and										// sta :STACKORIGIN		; 1
-       sta_stack(i) then									// SKIP				; 0
+       sta_stack(i) and										// sta :STACKORIGIN		; 0
+       SKIP(i+1) then										// SKIP				; 1
       begin
   	listing[i] := '';
 
@@ -145,6 +145,18 @@ begin
        sta_a(i+3) and (iy(i+3) = false) then							// sta				; 3
       begin
   	listing[i]   := '';
+
+  	exit(false);
+      end;
+
+
+    if (i = l - 4) and
+       sta_stack(i) and										// sta :STACKORIGIN		; 0
+       cmp_val(i+1) and										// cmp				; 1
+       SKIP(i+2) and										// SKIP				; 2
+       lab_l(i+3) then										//l_
+      begin
+  	listing[i] := '';
 
   	exit(false);
       end;
@@ -669,7 +681,7 @@ begin
     if lda_a(i) and										// lda :STACKORIGIN+9		; 0
        sta_a(i+1) and argMatch(i, i+1) and							// sta :STACKORIGIN+9		; 1
 
-       (SKIP(i-1) = false) then									//~SKIP
+       (SKIP(i-1) = false) then									//~SKIP				; -1
      begin
        listing[i]  := '';
        listing[i+1]:= '';

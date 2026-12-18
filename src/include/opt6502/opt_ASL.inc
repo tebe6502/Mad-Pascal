@@ -1664,6 +1664,24 @@ begin
        end;
 
 
+    if asl_a(i) and										// asl @				; 0
+       rol_stack(i+1) and									// rol :STACKORIGIN+STACKWIDTH		; 1
+       sta_stack(i+2) and									// sta :STACKORIGIN			; 2
+       lda_stack(i+3) and									// lda :STACKORIGIN			; 3
+       add_sub_val(i+4) and									// add|sub				; 4
+       sta_stack(i+5) and									// sta :STACKORIGIN			; 5
+      												//					; 6
+       (adc_sbc(i+7) = false) then								//~adc|sbc				; 7
+     if (argMatch(i+1, i+3) = false) and
+        argMatch(i+2, i+3) and
+        argMatch(i+3, i+5) then
+       begin
+	listing[i+1] := '';
+
+	exit(false);
+       end;
+
+
     if adc_im_0(i+8) and									// adc #$00				; 8
 
        asl_a(i+3) and										// asl @				; 3

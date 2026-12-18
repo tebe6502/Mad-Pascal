@@ -113,7 +113,7 @@ begin
 
 
     if (p > 1) and
-       lda(p-2) and (lda_stack(p-2) = false) and					// lda					; p-2		+-CARDINAL	[byte]
+       lda_val(p-2) and									// lda					; p-2		+-CARDINAL	[byte]
        add_sub_val(p-1) and								// add|sub				; p-1
 											// sta :STACKORIGIN			; p
        lda_a(p+1) and									// lda					; p+1
@@ -315,7 +315,7 @@ begin
 
 
     if (p > 1) and
-       lda(p-2) and (lda_stack(p-2) = false) and					// lda					; p-2		+-WORD	[byte]
+       lda_val(p-2) and									// lda					; p-2		+-WORD	[byte]
        add_sub_val(p-1) and								// add|sub				; p-1
 											// sta :STACKORIGIN			; p
        lda_a(p+1) and									// lda					; p+1
@@ -339,7 +339,7 @@ begin
 
 
     if (p > 1) and
-       lda(p-2) and (lda_stack(p-2) = false) and					// lda					; p-2		+-WORD	[byte]
+       lda_val(p-2) and									// lda					; p-2		+-WORD	[byte]
        and_ora_eor_val(p-1) and					 			// and|ora|eor				; p-1
 											// sta :STACKORIGIN			; p
        lda_a(p+1) and									// lda					; p+1
@@ -363,7 +363,7 @@ begin
 
 
     if (p > 2) and
-       lda(p-3) and (lda_stack(p-3) = false) and					// lda					; p-3		+-WORD	[byte]
+       lda_val(p-3) and									// lda					; p-3		+-WORD	[byte]
        add_sub_val(p-2) and 								// add|sub				; p-2
        and_ora_eor(p-1) and								// and|ora|eor				; p-1
 											// sta :STACKORIGIN			; p
@@ -629,11 +629,11 @@ begin
        LDA_STA_ADR(i+6) and
 
        ((lda_a(p-3) = false) or
-       (lda_a(p-3) and (lda_stack(p-3) = false) and (lda_im(p-3) = false))) and		// lda					; p-3		#-+BYTE
+       (lda_val(p-3) and (lda_im(p-3) = false))) and					// lda					; p-3		#-+BYTE
        sub_im(p-2) and					 				// sub #				; p-2
        add(p-1) and (add_stack(p-1) = false) and					// add					; p-1
 											// sta :STACKORIGIN			; p
-       lda(p+1) and (lda_stack(p+1) = false) and					// lda 					; p+1
+       lda_val(p+1) and									// lda 					; p+1	~:STACKORIGIN
        adc(p+2) and									// adc 					; p+2
        sta_stack(p+3) and								// sta :STACKORIGIN+STACKWIDTH		; p+3
 											// 					; p+4
@@ -659,11 +659,11 @@ begin
        LDA_STA_ADR(i+6) and
 
        ((lda_a(p-3) = false) or
-       (lda_a(p-3) and (lda_stack(p-3) = false) and (lda_im(p-3) = false))) and		// lda					; p-3		#-+BYTE
+       (lda_val(p-3) and (lda_im(p-3) = false))) and					// lda					; p-3		#-+BYTE
        add_im(p-2) and 									// add #				; p-2
        add(p-1) and (add_stack(p-1) = false) and					// add 					; p-1
 											// sta :STACKORIGIN			; p
-       lda(p+1) and (lda_stack(p+1) = false) and					// lda 					; p+1
+       lda_val(p+1) and									// lda 					; p+1	~:STACKORIGIN
        adc(p+2) and									// adc 					; p+2
        sta_stack(p+3) and								// sta :STACKORIGIN+STACKWIDTH		; p+3
 											// 					; p+4
@@ -690,7 +690,7 @@ begin
        add_sub_val(p-2) and								// add|sub				; p-2
        add_sub_val(p-1) and 								// add|sub				; p-1
 											// sta :STACKORIGIN			; p
-       lda(p+1) and (lda_stack(p+1) = false) and					// lda 					; p+1
+       lda_val(p+1) and									// lda 					; p+1	~:STACKORIGIN
        adc_sbc(p+2) and									// adc|sbc				; p+2
        sta_stack(p+3) and								// sta :STACKORIGIN+STACKWIDTH		; p+3
 											// 					; p+4
@@ -1231,7 +1231,7 @@ begin
     if (p > 0) and
        lda_val(p-1) and (lda_im(p-1) = false) and					// lda					; p-1		BYTE
 											// sta :STACKORIGIN			; p
-       lda(p+1) and (lda_stack(p+1) = false) and (lda_im(p+1) = false) and		// lda 					; p+1
+       lda_val(p+1) and (lda_im(p+1) = false) and					// lda 					; p+1	~:STACKORIGIN
        asl_stack(p+2) and argMatch(p, p+2) and
        rol_a(p+3) and									// rol @				; p+3
        sta_stack(p+4) then								// sta :STACKORIGIN+STACKWIDTH		; p+4
@@ -1247,7 +1247,7 @@ begin
 
     if (p > 5) and
        ldy_im_0(p-6) and								// ldy #$00				; p-6		+-SHORTINT
-       lda(p-5) and									// lda					; p-5
+       lda_a(p-5) and									// lda					; p-5
        spl(p-4) and									// spl					; p-4
        dey(p-3) and									// dey					; p-3
        sty_stack(p-2) and								// sty :STACKORIGIN+STACKWIDTH		; p-2
@@ -1267,7 +1267,7 @@ begin
 
     if (p > 4) and
        ldy_im_0(p-5) and								// ldy #$00				; p-5		+-SHORTINT
-       lda(p-4) and									// lda					; p-4
+       lda_a(p-4) and									// lda					; p-4
        spl(p-3) and									// spl					; p-3
        dey(p-2) and									// dey					; p-2
        add_sub(p-1) and									// add|sub				; p-1
@@ -1304,7 +1304,7 @@ begin
        lda_stack(p-5) and								// lda :STACKORIGIN+STACKWIDTH+10	; p-5
        adc_sbc(p-4) and									// adc|sbc				; p-4
        sta_stack(p-3) and								// sta :STACKORIGIN+STACKWIDTH+10	; p-3
-       lda(p-2) and (lda_stack(p-2) = false) and					// lda					; p-2
+       lda_val(p-2) and									// lda					; p-2	~:STACKORIGIN
        add_sub_stack(p-1) and								// add|sub :STACKORIGIN+10		; p-1
 											// sta :STACKORIGIN+9			; p
 											//					; p+1
@@ -1331,7 +1331,7 @@ begin
        lda_val(p-8) and									// lda					; p-8		#-+BYTE	X
        add_sub_im(p-7) and								// add|sub #				; p-7
        sta_stack(p-6) and								// sta :STACKORIGIN+10			; p-6
-       lda(p-5) and									// lda					; p-5
+       lda_a(p-5) and									// lda					; p-5
        adc_sbc_im(p-4) and								// adc|sbc #				; p-4
        sta_stack(p-3) and								// sta :STACKORIGIN+STACKWIDTH+10	; p-3
 
@@ -1374,7 +1374,7 @@ begin
        lda_val(p-8) and									// lda					; p-8		#-+BYTE	X
        add_sub_im(p-7) and								// add|sub #				; p-7
        sta_stack(p-6) and								// sta :STACKORIGIN+10			; p-6
-       lda(p-5) and									// lda					; p-5
+       lda_a(p-5) and									// lda					; p-5
        adc_sbc_im(p-4) and								// adc|sbc #				; p-4
        sta_stack(p-3) and								// sta :STACKORIGIN+STACKWIDTH+10	; p-3
 
@@ -1417,7 +1417,7 @@ begin
        lda_val(p-8) and (lda_im(p-8) = false) and					// lda					; p-8		#-+BYTE	X
        add_sub_im(p-7) and								// add|sub #				; p-7
        sta_stack(p-6) and								// sta :STACKORIGIN+9			; p-6
-       lda(p-5) and									// lda					; p-5
+       lda_a(p-5) and									// lda					; p-5
        adc_sbc_im(p-4) and								// adc|sbc #				; p-4
        sta_stack(p-3) and								// sta :STACKORIGIN+STACKWIDTH+9	; p-3
 
@@ -1460,7 +1460,7 @@ begin
        lda_val(p-8) and (lda_im(p-8) = false) and					// lda					; p-8		#-+BYTE	X
        add(p-7) and (add_stack(p-7) = false) and (add_im(p-7) = false) and		// add					; p-7
        sta_stack(p-6) and								// sta :STACKORIGIN+9			; p-6
-       lda(p-5) and									// lda					; p-5
+       lda_a(p-5) and									// lda					; p-5
        adc(p-4) and (adc_stack(p-4) = false) and (adc_im(p-4) = false) and		// adc					; p-4
        sta_stack(p-3) and								// sta :STACKORIGIN+STACKWIDTH+9	; p-3
 
@@ -2047,7 +2047,7 @@ begin
        lda_stack(i) and									// lda :STACKORIGIN+10			; 0
        add_sub_im(i+1) and 								// add|sub #				; 1
        sta_stack(i+2) and								// sta :STACKORIGIN+10			; 2
-       lda(i+3) and									// lda :STACKORIGIN+STACKWIDTH+10	; 3
+       lda_stack(i+3) and								// lda :STACKORIGIN+STACKWIDTH+10	; 3
        adc_sbc_im(i+4) and								// adc|sbc #				; 4
        sta_stack(i+5) and								// sta :STACKORIGIN+STACKWIDTH+10	; 5
 
@@ -2098,7 +2098,7 @@ begin
        sty_stack(i) and									// sty :STACKORIGIN+STACKWIDTH+10	; 0
        add_sub_im(i+1) and 								// add|sub #				; 1
        sta_stack(i+2) and								// sta :STACKORIGIN+10			; 2
-       lda(i+3) and									// lda :STACKORIGIN+STACKWIDTH+10	; 3
+       lda_stack(i+3) and								// lda :STACKORIGIN+STACKWIDTH+10	; 3
        adc_sbc_im(i+4) and								// adc|sbc #				; 4
        sta_stack(i+5) and								// sta :STACKORIGIN+STACKWIDTH+10	; 5
 
@@ -2219,7 +2219,7 @@ begin
        lda_stack(i) and									// lda :STACKORIGIN+9			; 0
        add_sub_im(i+1) and 								// add|sub #				; 1
        sta_stack(i+2) and								// sta :STACKORIGIN+9			; 2
-       lda(i+3) and									// lda :STACKORIGIN+STACKWIDTH+9	; 3
+       lda_stack(i+3) and								// lda :STACKORIGIN+STACKWIDTH+9	; 3
        adc_sbc_im(i+4) and								// adc|sbc #				; 4
        sta_stack(i+5) and								// sta :STACKORIGIN+STACKWIDTH+9	; 5
 
@@ -2249,6 +2249,60 @@ begin
 	listing[i+3] := '';
 	listing[i+4] := '';
 	listing[i+5] := '';
+
+	exit(false);
+       end;
+
+
+    if LDA_STA_ADR(i+15) and								// lda adr.|				; 15
+											//         |sta adr.			; 16
+
+//       lda_stack(i) and								// lda :STACKORIGIN+10			; 0
+       add_sub_im(i+1) and								// add|sub #				; 1
+       sta_stack(i+2) and								// sta :STACKORIGIN+10			; 2
+
+       lda_stack(i+3) and								// lda :STACKORIGIN+9			; 3
+       add_stack(i+4) and 								// add :STACKORIGIN+10			; 4
+       sta_stack(i+5) and								// sta :STACKORIGIN+9			; 5
+       lda_stack(i+6) and								// lda :STACKORIGIN+STACKWIDTH+9	; 6
+       adc_im_0(i+7) and								// adc #$00				; 7
+       sta_stack(i+8) and								// sta :STACKORIGIN+STACKWIDTH+9	; 8
+
+       lda_stack(i+9) and								// lda :STACKORIGIN+9			; 9
+       add_im_0(i+10) and								// add #$00				; 10
+       tay(i+11) and									// tay					; 11
+       lda_stack(i+12) and								// lda :STACKORIGIN+STACKWIDTH+9	; 12
+       adc_im_0(i+13) and								// adc #$00				; 13
+       sta_stack(i+14) then								// sta :STACKORIGIN+STACKWIDTH+9	; 14
+
+     if argMatch(i+2, i+4) and
+        argMatch(i+3, i+5) and
+        argMatch(i+5, i+9) and
+        argMatch(i+6, i+8) and
+        argMatch(i+8, i+12) and
+        argMatch(i+12, i+14) then
+       begin
+	q:=GetBYTE(i+1);
+
+	if add_im(i+1) then
+        	LDA_STA_ADR(i+9, q, '+')
+	else
+        	LDA_STA_ADR(i+9, q, '-');
+
+	listing[i+1] := '';
+
+	listing[i+10] := listing[i+4];
+
+	listing[i+12] := '';
+	listing[i+13] := '';
+	listing[i+14] := '';
+
+	listing[i+3] := '';
+	listing[i+4] := '';
+	listing[i+5] := '';
+	listing[i+6] := '';
+	listing[i+7] := '';
+	listing[i+8] := '';
 
 	exit(false);
        end;

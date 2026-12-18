@@ -212,6 +212,27 @@ begin
     end;
 
 
+   if sta_stack(0) and									// sta :STACKORIGIN		; 0
+      tya(1) and									// tya				; 1
+      adc_im_0(2) and									// adc #$00			; 2
+      sta_stack(3) and									// sta :STACKORIGIN+STACKWIDTH	; 3
+      lda_stack(4) and									// lda :STACKORIGIN		; 4
+      cmp(5) and									// cmp				; 5
+      lda_stack(6) and									// lda :STACKORIGIN+STACKWIDTH	; 6
+      sbc(7) then									// sbc				; 7
+    if argMatch(0, 4) and
+       argMatch(3, 6) then
+    begin
+	TemporaryBuf[0] := '~';
+	TemporaryBuf[1] := #9'scc';
+	TemporaryBuf[2] := #9'iny';
+	TemporaryBuf[3] := '~';
+	TemporaryBuf[4] := '~';
+
+	TemporaryBuf[6] := #9'tya';
+    end;
+
+
    if adc_im_0(10) and									// adc #$00		; 10
 
       //lda(0) and									// lda A		; 0

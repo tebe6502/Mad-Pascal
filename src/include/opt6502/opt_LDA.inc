@@ -21,6 +21,18 @@ begin
       end;
 
 
+    if sta_a(i) and										// sta A				; 0
+       (add_sub(i+1) or and_ora_eor(i+1)) and							// add|sub|and|ora|eor			; 1
+       sta_a(i+2) then										// sta A				; 2
+     if argMatch(i, i+2) and
+        (argMatch(i, i+1) = false) then
+      begin
+	listing[i] := '';
+
+	exit(false);
+      end;
+
+
     if lda_im(i) and										// lda #				; 0
        ldy(i+1) and										// ldy					; 1
        add_sub(i+2) then									// add|sub				; 2

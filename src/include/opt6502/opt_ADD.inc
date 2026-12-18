@@ -959,6 +959,28 @@ begin
       end;
 
 
+    if tay(i+4) and									// tay					; 4
+
+       asl_a(i+2) and									// asl @				; 2
+    
+       sta_stack(i) and									// sta :STACKORIGIN			; 0
+       lda_val(i+1) and									// lda I				; 1
+//       asl_a(i+2) and									// asl @				; 2
+       add_stack(i+3) and								// add :STACKORIGIN			; 3
+//       tay(i+4) and									// tay					; 4
+       LDA_STA_ADR(i+5) then								// lda adr.| 				; 5
+											//         | sta adr.			; 6
+     if argMatch(i, i+3) then
+       begin
+	listing[i]   := #9'add ' + GetARG(i+1);
+	listing[i+1] := listing[i];
+	listing[i+2] := '';
+	listing[i+3] := '';
+
+	exit(false);
+       end;
+
+
     if adc(i+11) and									// adc					; 11
 
        asl_a(i+5) and									// asl @				; 5
