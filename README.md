@@ -133,8 +133,6 @@ This text-mode windowing library has window controls and modern gadgets (widgets
 |YoshPlus (higher is better)  |41933|41933     |41933   |
 |Chessboard (higher is better)|76   |88        |82      |
 
-[https://github.com/tebe6502/Mad-Pascal/blob/master/samples/benchmark.7z](https://github.com/tebe6502/Mad-Pascal/blob/master/samples/benchmark.7z)
-
 ### Floating Point
 
 | iteration x 256             |Atari OS|FastChip|MP Single|MP Real|
@@ -144,9 +142,7 @@ This text-mode windowing library has window controls and modern gadgets (widgets
 
 * MP Single: IEEE754-32bit
 * MP Real: Q24.8 Fixed Point
-
-[https://github.com/tebe6502/Mad-Pascal/blob/master/samples/fp_benchmark.7z](https://github.com/tebe6502/Mad-Pascal/blob/master/samples/fp_benchmark.7z)
-
+  
 ### Suite
 
 ![suite-animation](https://github.com/zbyti/a8-mad-pascal-bench-suite/raw/master/suite.gif)
