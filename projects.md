@@ -1165,3 +1165,23 @@ Daniel Koźmiński
 <br clear="left"/>
 
 ---
+
+## 70. BERZERK
+
+> A remake of the classic Berzerk arcade game for 64K Atari XL/XE computers, developed using Mad Pascal and 6502 assembly.
+
+<a href="images/69.png">
+  <img align="left" src="images/70.png" width="320" height="240" alt="BERZERK">
+</a>
+
+[https://github.com/p-man-pa/berzerk-project](https://github.com/p-man-pa/berzerk-project)
+
+**Platform**  
+Atari 8-bit
+
+**Author**  
+Paul Manili
+
+<br clear="left"/>
+
+---
