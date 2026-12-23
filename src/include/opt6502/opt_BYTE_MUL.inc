@@ -6,7 +6,7 @@
 *)
 
 
-function imulCL_opt: Boolean;
+function opt_BYTE_MUL: Boolean;
  (*	in:
 
 	lda var		; 0

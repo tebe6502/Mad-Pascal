@@ -1437,7 +1437,7 @@ end;
   end;  //index
 
 
-  {$i include/opt6502/opt_IMUL_CL.inc}
+  {$i include/opt6502/opt_BYTE_MUL.inc}
 
 
 begin        // OptimizeASM
@@ -1824,7 +1824,7 @@ begin        // OptimizeASM
 	  Inc(l, 4);
 
 	end else
-	 if imulCL_opt then Inc(l, 9);
+	 if opt_BYTE_MUL then Inc(l, 9);
 
 
 	if elf = $0D334D44 then begin		// mulSHORTINT
@@ -1990,7 +1990,7 @@ begin        // OptimizeASM
 
       l := m + 9;
 
-      imulCL_opt;
+      opt_BYTE_MUL;
      end;
 
 
