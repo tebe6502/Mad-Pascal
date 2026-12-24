@@ -366,15 +366,15 @@ begin
 
       cmp_im_0(4) and										// cmp #$00		; 4
 
-      lda(2) and										// lda W		; 2
+      (lda(2) or sta(2)) and									// lda|sta		; 2
       and_ora_eor(3) and									// and|ora}eor		; 3
 //      cmp_im_0(4) and										// cmp #$00		; 4
       bne_a(5) and										// bne @+		; 5
-      lda(6) and										// lda W		; 6
+      lda(6) and										// lda			; 6
       and_ora_eor(7) and									// and|ora|eor		; 7
       cmp(8) and										// cmp 			; 8
       bne_a(9) and										// bne @+		; 9
-      lda(10) and										// lda W		; 10
+      lda(10) and										// lda			; 10
       and_ora_eor(11) and									// and|ora|eor		; 11
       cmp(12) and										// cmp 			; 12
 //      lab_a(13) and										//@			; 13
@@ -389,11 +389,11 @@ begin
 
       cmp_im_0(4) and										// cmp #$00		; 4
 
-      lda(2) and										// lda W		; 2
+      (lda(2) or sta(2)) and									// lda|sta		; 2
       and_ora_eor(3) and									// and|ora|eor		; 3
 //      cmp_im_0(4) and										// cmp #$00		; 4
       bne_a(5) and										// bne @+		; 5
-      lda(6) and										// lda W		; 6
+      lda(6) and										// lda			; 6
       and_ora_eor(7) and									// and|ora|eor		; 7
       cmp(8) and										// cmp 			; 8
 //      lab_a(9) and										//@			; 9
@@ -408,7 +408,7 @@ begin
 
       cmp_im_0(4) and										// cmp #$00		; 4
 
-      lda(2) and										// lda W		; 2
+      (lda(2) or sta(2)) and									// lda|sta		; 2
       and_ora_eor(3) and									// and|ora|eor		; 3
 //      cmp_im_0(4) and										// cmp 			; 4
 //      lab_a(5) and										//@			; 5
@@ -426,16 +426,16 @@ begin
 
       cmp_im_0(3) and										// cmp #$00		; 3
 
-      lda(2) and										// lda W		; 2
+      (lda(2) or sta(2)) and									// lda|sta		; 2
 //      cmp_im_0(3) and										// cmp #$00		; 3
       bne_a(4) and										// bne @+		; 4
-      lda(5) and										// lda W		; 5
+      lda(5) and										// lda			; 5
       cmp(6) and										// cmp 			; 6
       bne_a(7) and										// bne @+		; 7
-      lda(8) and										// lda W		; 8
+      lda(8) and										// lda			; 8
       cmp(9) and										// cmp 			; 9
       bne_a(10) and										// bne @+		; 10
-      lda(11) and										// lda W		; 11
+      lda(11) and										// lda			; 11
       cmp(12) and										// cmp 			; 12
 //      lab_a(13) and										//@			; 13
       (jeq(14) or jne(14)) and									// jeq|jne		; 14
@@ -459,13 +459,13 @@ begin
 
       cmp_im_0(3) and										// cmp #$00		; 3
 
-      lda(2) and										// lda W		; 2
+      (lda(2) or sta(2)) and									// lda|sta		; 2
 //      cmp_im_0(3) and										// cmp #$00		; 3
       bne_a(4) and										// bne @+		; 4
-      lda(5) and										// lda W		; 5
+      lda(5) and										// lda			; 5
       cmp(6) and										// cmp 			; 6
       bne_a(7) and										// bne @+		; 7
-      lda(8) and										// lda W		; 8
+      lda(8) and										// lda			; 8
       cmp(9) and										// cmp 			; 9
 //      lab_a(10) and										//@			; 10
       eq_ne(11) and										// jeq|jne|beq|bne	; 11
@@ -479,10 +479,10 @@ begin
 
       cmp_im_0(3) and										// cmp #$00		; 3
 
-      lda(2) and										// lda W		; 2
+      (lda(2) or sta(2)) and									// lda|sta		; 2
 //      cmp_im_0(3) and										// cmp #$00		; 3
       bne_a(4) and										// bne @+		; 4
-      lda(5) and										// lda W		; 5
+      lda(5) and										// lda			; 5
       cmp(6) and										// cmp 			; 6
 //      lab_a(7) and										//@			; 7
       eq_ne(8) and										// jeq|jne|beq|bne	; 8
@@ -494,7 +494,7 @@ begin
 
    if lab_a(4) and										//@			; 4
 
-      lda(2) and										// lda W		; 2
+      (lda(2) or sta(2)) and									// lda|sta		; 2
       cmp_im_0(3) and										// cmp #$00		; 3
 //      lab_a(4) and										//@			; 4
       eq_ne(5) and										// jeq|jne|beq|bne	; 5

@@ -80,11 +80,32 @@ begin
      end;
 
 
-    if lda(i) and 									// lda 					; 0	CX -> CL
+    if sta_eax(i) and 									// sta :eax				; 0
+       lda_a(i+1) and									// lda					; 1
+       adc_sbc(i+2) and									// adc|sbc				; 2
+       sta_eax_1(i+3) and								// sta :eax+1				; 3
+       lda_a(i+4) and									// lda 					; 4
+       sta_ecx(i+5) and 								// sta :ecx				; 5
+       lda_a(i+6) and									// lda					; 6
+       sta_ecx_1(i+7) then 								// sta :ecx+1				; 7
+     begin
+      listing[i] := #9'sta :ecx';
+
+      listing[i+3] := #9'sta :ecx+1';
+
+      listing[i+5] := #9'sta :eax';
+
+      listing[i+7] := #9'sta :eax+1';
+
+      exit(false);
+     end;
+
+
+    if lda_a(i) and 									// lda 					; 0	CX -> CL
        sta_ecx(i+1) and									// sta :ecx				; 1
        lda_im_0(i+2) and								// lda #$00				; 2
        sta_ecx_1(i+3) and								// sta :ecx+1				; 3
-       lda(i+4) and									// lda 					; 4
+       lda_a(i+4) and									// lda 					; 4
        sta_eax(i+5) and 								// sta :eax				; 5
        lda_im_0(i+6) and 								// lda #$00				; 6
        sta_eax_1(i+7) then 								// sta :eax+1				; 7

@@ -18,7 +18,7 @@ begin
 											//	   |sta adr.		; 3
 	tmp := #9'sta ' + GetARG(i);
 
-	for p:=i-1 downto 0 do
+	for p := i - 1 downto 0 do
 	 if (listing[p] = tmp) and (lda_stack(p-1) = false) then begin
 
 
@@ -477,8 +477,8 @@ begin
 	  Break;
 
 	 end else
-	  if (pos(GetARG(i), listing[p]) > 0) or lab_a(i) or eif(i) or
-	     (jsr(i) and (pos1(#9'jsr @', i) = false)) then Break;
+	  if (pos(GetARG(i), listing[p]) > 0) or lab_a(p) or eif(p) or
+	     (jsr(p) and (pos1(#9'jsr @', p) = false)) then Break;
 
 	if Result = false then exit(false);
       end;

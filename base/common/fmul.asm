@@ -37,8 +37,11 @@ ml0:	sta square1_lo,x
 	iny
 	bne lb1
 
-	ldx #$00
-	ldy #$ff
+;	ldx #$00
+;	ldy #$ff
+
+	dey
+
 lp	lda square1_hi+1,x
 	sta square2_hi+$100,x
 	lda square1_hi,x
