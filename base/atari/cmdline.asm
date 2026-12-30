@@ -1,7 +1,7 @@
 
 ; get arguments from command line (when DOS supports it)
 ; by drac030
-; changes: 2024-03-12
+; changes: 2024-03-12 ; 2026-12-30
 
 
 .proc	@CmdLine (.byte a) .reg
@@ -105,14 +105,14 @@ loop	ldy	#0
 _ok	ldx	#0
 
 lprea	lda	(tmp),y
-	sta	@buf+1,x
-
 	beq	stop
 
 	cmp	#$9b
 	beq	stop
 	cmp	#' '
 	beq	stop
+
+	sta	@buf+1,x
 
 	iny
 	inx
