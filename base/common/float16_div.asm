@@ -167,12 +167,15 @@ l_08F2
 ;	lda M2+1
 ;	sta :ecx+1
 
+
+
+/*
 .local	div_EAX_CX
 
-ptr1	= eax
-ptr2	= eax+2
-ptr3	= ecx
-sreg	= ecx+2
+ptr1	= :eax
+ptr2	= :eax+2
+ptr3	= :ecx
+sreg	= :ecx+2
 
 	LDA #0
 	STA sreg
@@ -207,6 +210,66 @@ L1:     lda	sreg
 	lda sreg+1
 	sta REM+1
 .endl
+*/
+
+
+
+.local	div_EAX_CX		; Claude Sonnet 5.6
+
+ptr1	= :eax
+ptr2	= :eax+2
+ptr3	= :ecx
+sreg	= :ecx+2
+
+.macro	divbyte			; :1 = bajt dzielnej / ilorazu
+	ldy #8
+loop
+	asl :1
+	rol @			; A = młodszy bajt reszty
+	rol sreg+1
+
+	sta sreg
+	cmp ptr3
+	lda sreg+1
+	sbc ptr3+1
+	bcc skip
+
+	sta sreg+1
+	lda sreg
+	sbc ptr3
+	inc :1
+	dey
+	bne loop
+	beq done
+skip
+	lda sreg
+	dey
+	bne loop
+done
+.endm
+
+	lda #0
+	sta sreg+1
+
+	ldy ptr2+1		; pomiń początkowe zerowe bajty
+	bne d3
+	ldy ptr2
+	bne d2
+	ldy ptr1+1
+	bne d1
+	jmp d0
+
+d3	divbyte ptr2+1
+d2	divbyte ptr2
+d1	divbyte ptr1+1
+d0	divbyte ptr1
+
+	sta REM
+	lda sreg+1
+	sta REM+1
+.endl
+
+
 
 	lda B+1
 	and #$7C

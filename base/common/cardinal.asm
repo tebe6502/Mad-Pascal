@@ -1,15 +1,13 @@
 
 /*
-	@imulECX
-	@imulEAX_CX
 	imulCARD
-	@idivCARD
-	@idivEAX_ECX
-	@idivEAX_CX
+	@imulECX
+	@CARDINAL.DIV
+	@CARDINAL.MOD
 */
 
 ;
-; changes: 2023-04-22
+; changes: 2023-04-22 ; 2026-12-30
 ;
 
 ;---------------------------------------------------------------------------
@@ -19,15 +17,6 @@
 	jsr @iniEAX_ECX_CARD
 
 	jmp @imulECX
-.endp
-
-
-.proc	@idivCARD
-
-MOD
-	jsr @iniEAX_ECX_CARD
-
-	jmp @idivEAX_ECX.CARD
 .endp
 
 
@@ -70,40 +59,6 @@ MUL321	dey
 	rts
 .endp
 
-
-/*
-;---------------------------------------------------------------------------
-; *** MUL32: 32-bit multiply
-; EAX * CX -> ZTMP8-ZTMP11
-
-.proc	@imulEAX_CX
-
-	lda #0
-	sta :TMP
-
-	ldy #32
-MUL320	lsr :TMP
-	ror @
-	ror :eax+3
-	ror :eax+2
-	ror :eax+1
-	ror :eax
-	bcc MUL321
-
-	clc
-	adc :ecx
-	sta :TMP+1
-	lda :ecx+1
-	adc :TMP
-	sta :TMP
-	
-	lda :TMP+1
-MUL321	dey
-       	bpl MUL320
-
-	rts
-.endp
-*/
 
 ;---------------------------------------------------------------------------
 ; *** UDIV32: 32-bit unsigned division
@@ -192,64 +147,115 @@ stop
 
 
 /*
-.proc	@idivEAX_ECX
+.proc	@CARDINAL		; Claude Sonnet 5.6
 
-REAL	mva :STACKORIGIN-1+STACKWIDTH*2,x :STACKORIGIN-1+STACKWIDTH*3,x
-	mva :STACKORIGIN-1+STACKWIDTH,x :STACKORIGIN-1+STACKWIDTH*2,x
-	mva :STACKORIGIN-1,x :STACKORIGIN-1+STACKWIDTH,x
-	mva #$00 :STACKORIGIN-1,x
+DIV	.local
+A	= :EAX
+B	= :ECX
+	.endl
 
-CARD	;jsr iniEAX_ECX_CARD
+MOD	.local
+A	= :EAX
+B	= :ECX
 
-CARD.MOD
+RESULT	= :EAX+4
+	.endl
 
-MAIN	LDA #0
-	STA :ZTMP8
-	STA :ZTMP9
-	STA :ZTMP10
-	STA :ZTMP11
+.macro	div8			; dzielnik 8-bit, reszta w A
+	ldy #8
+loop
+	asl :1
+	rol @
+	bcs sub
+	cmp :ecx
+	bcc next
+sub
+	sbc :ecx
+	inc :1
+next
+	dey
+	bne loop
+.endm
 
-	LDY #32
+.macro	div32			; pełny dzielnik, A = :eax+4
+	ldy #8
+loop
+	asl :1
+	rol @
+	sta :eax+4
+	rol :eax+5
+	rol :eax+6
+	rol :eax+7
+	cmp :ecx
+	lda :eax+5
+	sbc :ecx+1
+	lda :eax+6
+	sbc :ecx+2
+	lda :eax+7
+	sbc :ecx+3
+	bcc next
 
-UDIV320	ASL :eax
-	ROL :eax+1
-	ROL :eax+2
-	ROL :eax+3
-	ROL :ZTMP8
-	ROL :ZTMP9
-	ROL :ZTMP10
-	ROL :ZTMP11
-			;do a subtraction
-	LDA :ZTMP8
-	CMP :ecx
-	LDA :ZTMP9
-	SBC :ecx+1
-	LDA :ZTMP10
-	SBC :ecx+2
-	LDA :ZTMP11
-	SBC :ecx+3
-	BCC UDIV321
- 			;overflow, do the subtraction again, this time store the result
-	STA :ecx+3	;we have the high byte already
-	LDA :ZTMP8
-	SBC :ecx	;byte 0
-	STA :ZTMP8
-	LDA :ZTMP9
-	SBC :ecx+1
-	STA :ZTMP9	;byte 1
-	LDA :ZTMP10
-	SBC :ecx+2
-	STA :ZTMP10	;byte 2
-	INC :eax	;set result bit
+	sta :eax+7
+	lda :eax+4
+	sbc :ecx
+	sta :eax+4
+	lda :eax+5
+	sbc :ecx+1
+	sta :eax+5
+	lda :eax+6
+	sbc :ecx+2
+	sta :eax+6
+	inc :1
+next
+	lda :eax+4
+	dey
+	bne loop
+.endm
 
-UDIV321	DEY
-	BNE UDIV320
+	lda #0
+	sta :eax+4
+	sta :eax+5
+	sta :eax+6
+	sta :eax+7
 
+	lda :ecx+1
+	ora :ecx+2
+	ora :ecx+3
+	jne big
+
+	ldy :eax+3		; A = 0
+	jne s3
+	ldy :eax+2
+	jne s2
+	ldy :eax+1
+	jne s1
+	jmp s0
+s3	div8 :eax+3
+s2	div8 :eax+2
+s1	div8 :eax+1
+s0	div8 :eax
+	sta :eax+4
+	rts
+
+big				; A <> 0
+	lda #0
+	ldy :eax+3
+	jne b3
+	ldy :eax+2
+	jne b2
+	ldy :eax+1
+	jne b1
+	jmp b0
+b3	div32 :eax+3
+b2	div32 :eax+2
+b1	div32 :eax+1
+b0	div32 :eax
 	rts
 .endp
 */
 
 
+/*
 ;---------------------------------------------------------------------------
 ; Ullrich von Bassewitz, 2009-11-04
 ;
@@ -278,7 +284,7 @@ sreg	= :ztmp
 	STA sreg+1
 	STA sreg+2
 	STA sreg+3
-
+	brk
         ldy     #32
 
 L0:     asl     ptr1
@@ -306,3 +312,4 @@ L1:     lda	sreg
 
         rts
 .endp
+*/

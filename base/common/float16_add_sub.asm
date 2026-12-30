@@ -61,14 +61,13 @@ l_03DD
 ;	lda A+1
 	cmp B+1
 	bne @+
-	lda A
-	cmp B
+	ldy A
+	cpy B
 @
 	bcs l_0419
 
-	lda A
-	sta _A0+1
-	lda A+1
+	ldy A
+;	lda A+1
 	sta _A1+1
 
 	lda B
@@ -76,29 +75,24 @@ l_03DD
 	lda B+1
 	sta A+1
 
-_A0	lda #$00
-	sta B
-_A1	lda #$00
-	sta B+1
+	sty B
+_A1	ldy #$00
+	sty B+1
 l_0419
 
-	lda A+1
+;	lda A+1
 	cmp #$7C
-;	bne @+
-;	lda A
-;	cmp #$00
-;@
+	and #$7C
+	sta EXP_PART	
 	bcs l_0447x
 
 	lda B+1
 	cmp #$7C
-;	bne @+
-;	lda B
-;	cmp #$00
-;@
+	and #$7C
+	sta BX
 	bcc l_0447
-l_0447x
 
+l_0447x
 	lda A+1
 	cmp #$7C
 	bne @+
@@ -114,6 +108,7 @@ l_0447x
 	cmp #$01
 @
 	bcc l_0464
+
 l_0464x
 	lda #$FF
 	sta RESULT
@@ -130,15 +125,7 @@ l_0464
 	rts					;exit
 
 l_0447
-
-	lda B+1
-	and #$7C
-	sta BX
-
-	lda A+1
-	and #$7C
-
-	sta EXP_PART
+	lda EXP_PART
 
 	sub BX
 
@@ -245,22 +232,19 @@ l_0549
 	lda R+1
 	cmp #$7C
 	bcc l_0587
-	bne @+
-	lda R
-	bcc l_0587
-@
+
 	lda #$00
 	sta RESULT
 	lda #$7C
-	ora SIGN
-	sta RESULT+1
-	rts					;exit
+;	ora SIGN
+;	sta RESULT+1
+;	rts					;exit
 
 l_0587
 
 ;	lda R
 ;	sta RESULT
-	lda R+1
+;	lda R+1
 	ora SIGN
 	sta RESULT+1
 
@@ -324,56 +308,42 @@ l_0143
 	lda A+1
 	cmp B+1
 	bne @+
-	lda A
-	cmp B
+	ldy A
+	cpy B
 @
 	bcs l_017F
 
-	lda A
-	sta RES
-	lda A+1
+	ldy A
+;	lda A+1
 	sta RES+1
+
+	lda SIGN
+	eor #$80
+	sta SIGN
 
 	lda B
 	sta A
 	lda B+1
 	sta A+1
 
-	lda RES
-	sta B
-	lda RES+1
-	sta B+1
+	sty B
+	ldy RES+1
+	sty B+1
 
-	lda SIGN
-	eor #$80
-	sta SIGN
 l_017F
-
-	lda A+1
+;	lda A+1
+	cmp #$F8
 	and #$F8
 	sta EXP_PART
-
-	lda B+1
-	and #$F8
-	sta BX
-
-	lda A+1
-	cmp #$F8
-;	bne @+
-;	lda A
-;	cmp #$00
-;@
 	bcs l_01C8x
 
 	lda B+1
 	cmp #$F8
-;	bne @+
-;	lda B
-;	cmp #$00
-;@
+	and #$F8
+	sta BX
 	bcc l_01C8
-l_01C8x
 
+l_01C8x
 	lda A+1
 	cmp #$F8
 	bne @+
@@ -396,42 +366,38 @@ l_01C8x
 	lda A
 	cmp B
 	bne l_01F1
+
 l_01F1x
 	lda #$FF
 	sta RESULT
 	lda #$7F
 	sta RESULT+1
 	RTS					; exit
+
 l_01F1
-
-	lda #$00
-	sta RES
-
-	lda SIGN
-	ora #$7C
-	sta RES+1
-
 	lda A+1
 	cmp #$F8
 	bne l_0212
 	lda A
 	bne l_0212
 
-;	lda #$00
-;	sta RESULT
-;	lda RES+1
-;	sta RESULT+1
+	lda #$00
+	sta RESULT
+	lda SIGN
+	ora #$7C
+	sta RESULT+1
 	RTS					; exit
 
 l_0212
 	lda #$00
 	sta RESULT
-	lda RES+1
+	lda SIGN
+	ora #$7C
 	eor #$80
 	sta RESULT+1
 	RTS					; exit
-l_01C8
 
+l_01C8
 	lda EXP_PART
 
 	sub BX
@@ -526,15 +492,14 @@ l_0296
 	
 	lda R+1
 
-	lsr @
-	ror R
+	jmp _result
 
-;	lda R
-;	sta RESULT
-;	lda R+1
-	ora SIGN
-	sta RESULT+1
-	rts					;exit
+;	lsr @
+;	ror R
+
+;	ora SIGN
+;	sta RESULT+1
+;	rts					;exit
 
 l_030F
 
@@ -596,20 +561,12 @@ l_0357w_
 	lda NEW_M+1
 	and #$07
 	ora EXP_PART
-
+_result
 	lsr @
 	ror NEW_M
-	
-;	tay
-;
-;	lda NEW_M
-;	sta RESULT
-;
-;	tya
 
 	ora SIGN
 	sta RESULT+1
-
 	rts
 	
 .endp

@@ -69,14 +69,15 @@ numread	.word		; pointer to variable, length of loaded data
 	icl 'common\real_frac.asm'	; @REAL_FRAC
 	
 	icl 'common\single.asm'		; mul / div -> SINGLE		IEEE-754 32bit
+
 	icl 'common\float16_add_sub.asm'; add / sub -> HALFSINGLE	IEEE-754 16bit
-	icl 'common\float16_mul.asm'	; mul -> HALFSINGLE		IEEE-754 16bit
-	icl 'common\float16_div.asm'	; div -> HALFSINGLE		IEEE-754 16bit
 	icl 'common\float16_int.asm'	; int -> HALFSINGLE		IEEE-754 16bit
 	icl 'common\float16_round.asm'	; round -> HALFSINGLE		IEEE-754 16bit
 	icl 'common\float16_frac.asm'	; frac -> HALFSINGLE		IEEE-754 16bit
 	icl 'common\float16_cmp.asm'	; cmp -> HALFSINGLE		IEEE-754 16bit
+	icl 'common\float16_div.asm'	; div -> HALFSINGLE		IEEE-754 16bit
 	icl 'common\float16_i2f.asm'	; cmp -> HALFSINGLE		IEEE-754 16bit
+	icl 'common\float16_mul.asm'	; mul -> HALFSINGLE		IEEE-754 16bit
 
 	icl 'common\mul40.asm'		; @mul40
 	icl 'common\mul48.asm'		; @mul48

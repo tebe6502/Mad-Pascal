@@ -1,6 +1,6 @@
 
 // ----------------------------------------------------------------
-// changes: 2022-12-17 ; 2023-10-08
+// changes: 2022-12-17 ; 2023-10-08 ; 2026-12-30
 // ----------------------------------------------------------------
 
 .proc	@F16_EQ				; FUNCTION
@@ -53,17 +53,14 @@ l_1005
 	rts				; exit
 
 l_1026
-	ldy #1
 	lda A+1
 	cmp B+1
-	bne @+
+	bne l_1005x
 	lda A
 	cmp B
-@
-	beq @+
-	dey
-@
-	tya
+	bne l_1005x
+
+	lda #1
 	rts				; exit
 .endp
 
@@ -130,23 +127,22 @@ l_0F5F
 	rts				; exit
 
 l_0F91
-	ldy #1
 ;	lda B+1
 	cmp A+1
 	bne @+
 	lda B
 	cmp A
 @
-	bcc @+
-	dey
-@
-	tya
+	bcs _false
+
+	lda #1
 	rts				; exit
 
 l_0F7B
 	ldy B+1
 	bmi l_0FC2
-	
+
+_false
 	lda #$00
 	rts				; exit
 
@@ -159,16 +155,14 @@ l_0FC2
 	tya
 	and #$7F
 
-	ldy #1
 	cmp B+1
 	bne @+
 	lda A
 	cmp B
 @
-	bcc @+
-	dey
-@
-	tya
+	bcs _false
+
+	lda #1
 	rts				; exit
 .endp
 
@@ -235,17 +229,15 @@ l_0E98
 	rts				; exit
 l_0ECA
 
-	ldy #1
 	lda A+1
 	cmp B+1
 	bne @+
 	lda A
 	cmp B
 @
-	bcs @+
-	dey
-@
-	tya
+	lda #$00
+	rol @
+
 	rts				; exit
 l_0EB4
 
@@ -264,16 +256,13 @@ l_0EFB
 	tya
 	and #$7F
 
-	ldy #1
 	cmp B+1
 	bne @+
 	lda B
 	cmp A
 @
-	bcs @+
-	dey
-@
-	tya				; exit
-	rts
-.endp
+	lda #$00
+	rol @
 
+	rts				; exit
+.endp

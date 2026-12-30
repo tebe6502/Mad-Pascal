@@ -52,25 +52,20 @@ l_05D2x
 	lda A+1
 	and #$7F
 	cmp #$7C
-	bne @+
-	lda A
-;	cmp #$00
-	bne l_05F7x
-	beq l_05D3
-@
-	seq
 	bcs l_05F7x
+	bne l_05D3
+
+	lda A
+	bne l_05F7x
+
 l_05D3
 	lda B+1
 	and #$7F
 	cmp #$7C
-	bne @+
+	bcc l_05F7	; < $7C: liczba skończona
+	bne l_05F7x	; > $7C: NaN
+
 	lda B
-;	cmp #$00
-	bne l_05F7x
-	beq l_05F7
-@
-	bcc l_05F7
 	beq l_05F7
 
 l_05F7x
@@ -86,7 +81,7 @@ l_05F7
 	lda #$7C
 	ora SIGN
 	sta RESULT+1
-	rts					;exit
+	rts					; exit
 
 l_05D2
 
@@ -373,6 +368,5 @@ l_07D6
 	
 	ora SIGN
 	sta RESULT+1
-
-	RTS
+	rts
 .endp

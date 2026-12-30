@@ -4,10 +4,8 @@
 	@imulCX
 	@imulCX_AL
 	imulWORD
-	@idivWORD
 	@WORD.DIV
 	@WORD.MOD
-
 	@divAX_CL
 */
 
@@ -247,6 +245,7 @@ _dd:		lda #0
 .endp
 
 
+/*
 .proc	@idivWORD
 
 MOD
@@ -258,7 +257,7 @@ MOD
 
 	jmp @WORD
 .endp
-
+*/
 
 ;---------------------------------------------------------------------------
 ;
