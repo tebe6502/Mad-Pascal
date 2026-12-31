@@ -55,7 +55,7 @@ begin
        if (l = 3) and					// BYTE
           lda_a(0) and
           cmp_im_0(1) and
-	  pos1(#9'jcc l_', 2) then
+	  jcc_l(2) then
 	begin
 	 listing[0] := #9'#for:dec ' + GetARG(0);
 	 listing[1] := #9'#for';
@@ -120,7 +120,7 @@ begin
           lda_a(3) and
           cmp_im_0(4) and
           lab_a(5) and
-	  pos1(#9'jcc l_', 6) then
+	  jcc_l(6) then
 	begin
 	 listing[0] := '';
 	 listing[1] := '';
@@ -302,7 +302,7 @@ begin
           lda_a(9) and
           cmp_im_0(10) and
           lab_a(11) and
-	  pos1(#9'jcc l_', 12) then
+	  jcc_l(12) then
 	begin
 	 listing[0] := '';
 	 listing[1] := '';

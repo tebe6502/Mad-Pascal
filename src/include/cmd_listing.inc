@@ -43,6 +43,11 @@ begin
 
 end;
 
+function PRINT(const i: Integer): Boolean;
+begin
+  Result := pos1(#9'@print', i);
+end;
+
 function BNE_L1(const i: Integer): Boolean;
 begin
   Result := (listing[i] = #9'bne L1')
@@ -1546,6 +1551,18 @@ end;
 function JCS(const i: Integer): Boolean;
 begin
   Result := pos1(#9'jcs ', i);
+end;
+
+// -----------------------------------------------------------------------------
+
+function JCC_L(const i: Integer): Boolean;
+begin
+  Result := pos1(#9'jcc l_', i);
+end;
+
+function JNE_L(const i: Integer): Boolean;
+begin
+  Result := pos1(#9'jne l_', i);
 end;
 
 // -----------------------------------------------------------------------------

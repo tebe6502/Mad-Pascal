@@ -1624,7 +1624,7 @@ begin
 
 
     if ldy_1(i) and										// ldy #1			; 0
-       pos1(#9'jne l_', i+1) then								// jne l_			; 1
+       jne_l(i+1) then										// jne l_			; 1
      begin
        listing[i]   := #9'jmp ' + GetARG(i+1);
        listing[i+1] := '';

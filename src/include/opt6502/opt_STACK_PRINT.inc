@@ -9,7 +9,7 @@ var p: integer;
 
   Result := jsr(i) or
             dex(i) or
-            pos1(#9'@print', i);
+            print(i);
 
  end;
 
@@ -175,11 +175,11 @@ begin
 
 
     if inx(i) and										// inx					; 0
-       pos1(#9'@print', i+1) then								// @print				; 1
+       print(i+1) then										// @print				; 1
       begin
 
         p:=i+1;
-	while pos1(#9'@print', p) do inc(p);
+	while print(p) do inc(p);
 
 	if dex(p) then begin
 	 listing[i] := '';
