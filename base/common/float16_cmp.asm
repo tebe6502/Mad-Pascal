@@ -8,6 +8,21 @@
 A	= :EAX
 B	= :EAX+2
 
+	lda A
+	cmp #1		; C = 1, gdy młodszy bajt <> 0
+	lda A+1
+	and #$7F	; nie zmienia C
+	adc #$83	; C = 1, gdy (a and $7fff) > $7c00
+	bcs _false
+
+	lda B
+	cmp #1
+	lda B+1
+	and #$7F
+	adc #$83
+	bcs _false
+
+/*
 	lda A+1
 _
 	and #$7F
@@ -33,34 +48,29 @@ _
 	bcc l_1005
 	beq l_1005
 l_1005x
-
-	lda #$00
-	rts				; exit
-l_1005
+*/
 
 	lda A
 	ora B
-	tay
+	bne l_1026
 	lda A+1
 	ora B+1
 	and #$7F
-	bne l_1026
-
-	tya
-	bne l_1026
-
-	lda #$01
-	rts				; exit
+	beq _true
 
 l_1026
 	lda A+1
 	cmp B+1
-	bne l_1005x
+	bne _false
 	lda A
 	cmp B
-	bne l_1005x
-
+	bne _false
+_true
 	lda #1
+	rts				; exit
+
+_false
+	lda #$00
 	rts				; exit
 .endp
 
@@ -89,6 +99,22 @@ _
 	rts				; exit
 
 l_0F34
+
+	lda A
+	cmp #1		; C = 1, gdy młodszy bajt <> 0
+	lda A+1
+	and #$7F	; nie zmienia C
+	adc #$83	; C = 1, gdy (a and $7fff) > $7c00
+	bcs _false
+
+	lda B
+	cmp #1
+	lda B+1
+	and #$7F
+	adc #$83
+	bcs _false
+
+/*
 	lda A+1
 	and #$7F
 	cmp #$7C
@@ -112,9 +138,8 @@ l_0F34
 	bcc l_0F5F
 	beq l_0F5F
 l_0F5Fx
+*/
 
-	lda #$00
-	rts				; exit
 l_0F5F
 
 	lda A+1
@@ -190,7 +215,27 @@ _
 	lda #$01
 	rts				; exit
 
+_false
+	lda #$00
+	rts				; exit
+
 l_0E6D
+
+	lda A
+	cmp #1		; C = 1, gdy młodszy bajt <> 0
+	lda A+1
+	and #$7F	; nie zmienia C
+	adc #$83	; C = 1, gdy (a and $7fff) > $7c00
+	bcs _false
+
+	lda B
+	cmp #1
+	lda B+1
+	and #$7F
+	adc #$83
+	bcs _false
+
+/*
 	lda A+1
 	and #$7F
 	cmp #$7C
@@ -214,10 +259,9 @@ l_0E6D
 @
 	bcc l_0E98
 	beq l_0E98
-l_0E98x
+*/
 
-	lda #$00
-	rts				; exit
+
 l_0E98
 	lda A+1
 	bmi l_0EB4
@@ -239,8 +283,8 @@ l_0ECA
 	rol @
 
 	rts				; exit
-l_0EB4
 
+l_0EB4
 	ldy B+1
 	bmi l_0EFB
 	
