@@ -39,6 +39,8 @@ begin
       for p:=ofs+24 to High(TemporaryBuf) do
 	if TemporaryBuf[p] = lab then begin yes:=true; Break end;
 
+      yes := yes and (not (lab_a(p-3) and tya(p-2) and sta(p-1)));
+
 
       if yes then begin
 

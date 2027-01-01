@@ -299,11 +299,13 @@ begin
 
     if tya(7) and									// tya			; 7
 
+       bcs_a(4) and									// bcs @+		; 4
+
        sta_stack(0) and									// sta :STACKORIGIN	; 0	BYTE >= ?
        ldy_1(1) and 									// ldy #1		; 1
        lda_stack(2) and									// lda :STACKORIGIN	; 2
        cmp(3) and									// cmp			; 3
-       bcs_a(4) and									// bcs @+		; 4
+//       bcs_a(4) and									// bcs @+		; 4
        dey(5) and									// dey			; 5
        lab_a(6) and									//@			; 6
 //       tya(7) and									// tya			; 7
@@ -325,11 +327,13 @@ begin
 
     if lab_a(6) and									//@			; 6
 
+       bcs_a(4) and									// bcs @+		; 4
+
        sta_stack(0) and									// sta :STACKORIGIN	; 0	BYTE >= ?
        ldy_1(1) and 									// ldy #1		; 1
        lda_stack(2) and									// lda :STACKORIGIN	; 2
        cmp(3) and									// cmp			; 3
-       bcs_a(4) and									// bcs @+		; 4
+//       bcs_a(4) and									// bcs @+		; 4
        dey(5) and									// dey			; 5
 //       lab_a(6) and									//@			; 6
        sty_stack(7) and									// sty :STACKORIGIN	; 7
@@ -351,10 +355,12 @@ begin
 
     if lab_a(5) and									//@			; 5
 
+       bcs_a(3) and									// bcs @+		; 3
+
        ldy_1(0) and 									// ldy #1		; 0	BYTE >= ?
        lda(1) and (lda_stack(1) = false) and						// lda			; 1
        cmp(2) and (cmp_stack(2) = false) and						// cmp			; 2
-       bcs_a(3) and									// bcs @+		; 3
+//       bcs_a(3) and									// bcs @+		; 3
        dey(4) and									// dey			; 4
 //       lab_a(5) and									//@			; 5
        tya(6) then									// tya			; 6
@@ -372,9 +378,11 @@ begin
 
     if lab_a(4) and									//@			; 4
 
+       bcs_a(2) and									// bcs @+		; 2
+
        ldy_1(0) and 									// ldy #1		; 0	BYTE >= ?
        cmp(1) and (cmp_stack(1) = false) and						// cmp			; 1
-       bcs_a(2) and									// bcs @+		; 2
+//       bcs_a(2) and									// bcs @+		; 2
        dey(3) and									// dey			; 3
 //       lab_a(4) and									//@			; 4
        tya(5) then									// tya			; 5
@@ -392,10 +400,12 @@ begin
 
     if tya(6) and									// tya			; 6
 
+       bcc_a(3) and									// bcc @+		; 3
+
        ldy_1(0) and 									// ldy #1		; 0	BYTE < ?
        lda(1) and									// lda			; 1
        cmp_im(2) and (cmp_im_0(2) = false) and						// cmp #		; 2
-       bcc_a(3) and									// bcc @+		; 3
+//       bcc_a(3) and									// bcc @+		; 3
        dey(4) and									// dey			; 4
        lab_a(5) and									//@			; 5
 //       tya(6) and									// tya			; 6
@@ -414,6 +424,63 @@ begin
 	TemporaryBuf[4] := #9'rol @';
 	TemporaryBuf[5] := '~';
 	TemporaryBuf[6] := '~';
+
+     end;
+
+
+    if tya(6) and									// tya			; 6
+
+       bcc_a(3) and									// bcc @+		; 3
+
+       ldy_1(0) and 									// ldy #1		; 0	BYTE < ?
+       lda(1) and									// lda			; 1
+       cmp(2) and (cmp_im(2) = false) and						// cmp			; 2
+//       bcc_a(3) and									// bcc @+		; 3
+       dey(4) and									// dey			; 4
+       lab_a(5) and									//@			; 5
+//       tya(6) and									// tya			; 6
+       (sta(7) or and_ora_eor(7)) then							// sta|and|ora|eor	; 7
+     begin
+
+	TemporaryBuf[0] := #9'lda ' + GetARG(2);
+	TemporaryBuf[1] := #9'sbc ' + GetARG(1);
+
+	TemporaryBuf[2] := TemporaryBuf[1];
+	TemporaryBuf[1] := TemporaryBuf[0];
+
+	TemporaryBuf[0] := #9'clc';
+
+	TemporaryBuf[3] := #9'lda #$00';
+	TemporaryBuf[4] := #9'rol @';
+	TemporaryBuf[5] := '~';
+	TemporaryBuf[6] := '~';
+
+     end;
+
+
+    if tya(10) and									// tya			; 10
+
+       bne_a(3) and									// bne @+		; 3
+
+       ldy_1(0) and 									// ldy #1		; 0	WORD >= WORD
+       (lda(1) or and_ora_eor(1)) and							// lda|and|ora|eor A+1	; 1
+       cmp(2) and									// cmp B+1		; 2
+//       bne_a(3) and									// bne @+		; 3
+       lda(4) and									// lda A		; 4
+       cmp(5) and									// cmp B		; 5
+       lab_a(6) and									//@			; 6
+       bcs_a(7) and									// bcs @+		; 7
+       dey(8) and									// dey			; 8
+       lab_a(9) then									//@			; 9
+//       tya(10) and									// tya			; 10
+     begin
+
+	TemporaryBuf[0] := '~';
+
+	TemporaryBuf[7] := #9'lda #$00';
+	TemporaryBuf[8] := #9'rol @';
+	TemporaryBuf[9] := '~';
+	TemporaryBuf[10]:= '~';
 
      end;
 
@@ -468,10 +535,12 @@ begin
 
     if tya(8) and									// tya			; 8
 
+       beq_a(5) and									// beq @+		; 5
+
        ldy_1(2) and 									// ldy #1		; 2
        lda(3) and									// lda			; 3
        cmp(4) and									// cmp			; 4
-       beq_a(5) and									// beq @+		; 5
+//       beq_a(5) and									// beq @+		; 5
        dey(6) and									// dey			; 6
        lab_a(7) and									//@			; 7
 //       tya(8) and									// tya			; 8
@@ -503,10 +572,12 @@ begin
 
     if tya(8) and									// tya			; 8
 
+       beq_a(5) and									// beq @+		; 5
+
        ldy_1(2) and 									// ldy #1		; 2
        lda(3) and									// lda			; 3
        cmp(4) and									// cmp			; 4
-       beq_a(5) and									// beq @+		; 5
+//       beq_a(5) and									// beq @+		; 5
        dey(6) and									// dey			; 6
        lab_a(7) and									//@			; 7
 //       tya(8) and									// tya			; 8
@@ -535,10 +606,12 @@ begin
 
     if tya(8) and									// tya			; 8
 
+       bne_a(5) and									// bne @+		; 5
+
        ldy_1(2) and 									// ldy #1		; 2
        lda(3) and									// lda			; 3
        cmp(4) and									// cmp			; 4
-       bne_a(5) and									// bne @+		; 5
+//       bne_a(5) and									// bne @+		; 5
        dey(6) and									// dey			; 6
        lab_a(7) and									//@			; 7
 //       tya(8) and									// tya			; 8
@@ -567,10 +640,12 @@ begin
 
     if tya(8) and									// tya			; 8
 
+       beq_a(5) and									// beq @+		; 5
+
        ldy_1(2) and 									// ldy #1		; 2
        lda(3) and									// lda			; 3
        cmp(4) and									// cmp			; 4
-       beq_a(5) and									// beq @+		; 5
+//       beq_a(5) and									// beq @+		; 5
        dey(6) and									// dey			; 6
        lab_a(7) and									//@			; 7
 //       tya(8) and									// tya			; 8
@@ -600,9 +675,11 @@ begin
 
     if lab_a(7) and									//@			; 7
 
+       cmp_im_0(4) and									// cmp #$00		; 4
+
        ldy_1(2) and 									// ldy #1		; 2
        lda(3) and									// lda			; 3
-       cmp_im_0(4) and									// cmp #$00		; 4
+//       cmp_im_0(4) and								// cmp #$00		; 4
        beq_a(5) and									// beq @+		; 5
        dey(6) and									// dey			; 6
 //       lab_a(7) and									//@			; 7
@@ -623,9 +700,11 @@ begin
 
     if tya(8) and									// tya			; 8
 
+       cmp_im_0(4) and									// cmp #$00		; 4
+
        ldy_1(2) and 									// ldy #1		; 2
        lda(3) and									// lda			; 3
-       cmp_im_0(4) and									// cmp #$00		; 4
+//       cmp_im_0(4) and								// cmp #$00		; 4
        beq_a(5) and									// beq @+		; 5
        dey(6) and									// dey			; 6
        lab_a(7) and									//@			; 7

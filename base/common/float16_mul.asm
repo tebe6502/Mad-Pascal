@@ -9,8 +9,8 @@
 
 // ----------------------------------------------------------------
 // f16_mul
-// changes: 2021-11-21 ; 2022-12-17 ; 2023-03-03 ; 2023-03-08 ;
-//          2023-10-08
+// changes: 2021-11-21 ; 2022-12-17 ; 2023-03-03 ; 2023-03-08
+//          2023-10-08 ; 2026-12-30
 // ----------------------------------------------------------------
 
 RESULT	= :EAX
@@ -143,6 +143,7 @@ l_06B2
 	sta M2
 
 
+/*
 .local	mul16x16
 
 ptr1 = :eax
@@ -156,26 +157,6 @@ ptr3 = :ecx
 
         lsr     ptr1+1
         ror     ptr1            ; Get first bit into carry
-
-/*
-@L0:    bcc     @L1
-
-        clc
-        adc     ptr3
-        
-	sta	:ecx+3
-
-        lda     ptr3+1
-        adc     sreg+1
-        sta     sreg+1
-
-        lda	:ecx+3
-
-@L1:    ror     sreg+1
-        ror     @
-        ror     ptr1+1
-        ror     ptr1
-*/
 
 	.rept 16
 	bcc     @+
@@ -202,6 +183,52 @@ ptr3 = :ecx
 
         sta     sreg            ; Save byte 3
 .endl
+*/
+
+
+.local	mul16x16		; Claude Sonnet 5.6
+
+ptr1 = :eax
+sreg = :eax+2
+ptr3 = :ecx
+
+.macro	half			; :1 = bajt mnożnika / wyniku
+	lsr :1
+	.rept 8
+	bcc @+
+	clc
+	adc ptr3
+	tay
+	lda ptr3+1
+	adc sreg+1
+	sta sreg+1
+	tya
+@	ror sreg+1
+	ror @
+	ror :1
+	.endr
+.endm
+
+	lda #0
+	sta sreg+1
+
+	half ptr1
+
+	ldy ptr1+1
+	bne high
+
+	sta ptr1+1		; starszy bajt = 0: samo przesunięcie o bajt
+	lda sreg+1
+	sta sreg
+	sty sreg+1		; Y=0
+	jmp done
+
+high
+	half ptr1+1
+	sta sreg
+done
+.endl
+
 
 	lda A+1
 	and #$7C
@@ -332,6 +359,7 @@ l_0002_b
 	bpl l_0002_b		; +1	BPL
 
 	and #$03
+
 	ora SIGN
 	sta RESULT+1
 	rts					;exit
@@ -347,6 +375,7 @@ l_07A5
 	lda #$00
 	sta RESULT
 	lda #$7C
+
 	ora SIGN
 	sta RESULT+1
 	rts					;exit
